@@ -1,0 +1,607 @@
+<!doctype html>
+<html dir="rtl" lang="he">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ממלכת ההמחשה V6 | מהמשפט אל החוויה</title>
+<style>
+:root{--ink:#f7eee0;--muted:#c4b9ad;--gold:#edcd88;--gold2:#a37639;--bg:#130e1c;--panel:#201b2c;--line:#7d6038a0;--red:#7d1425;--green:#8fdfba;--shadow:0 24px 65px #0007;font-family:Arial,"Noto Sans Hebrew",sans-serif;color-scheme:dark}
+*{box-sizing:border-box}
+html{background:#110c18;scroll-behavior:smooth}
+body{margin:0;color:var(--ink);min-height:100dvh;background:radial-gradient(ellipse at 50% 8%,#5a3032 0%,#241727 33%,#100c17 74%);overflow-x:hidden}
+button,input,textarea,select{font:inherit}button,a,input,textarea,select{-webkit-tap-highlight-color:transparent}
+button,a.btn{cursor:pointer;border:0;transition:transform .18s,background .18s,border-color .18s,box-shadow .18s}
+button:active,a.btn:active{transform:translateY(1px)}button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #ffd47c;outline-offset:3px}
+button:disabled{opacity:.45;cursor:not-allowed}
+a{color:#ffdb95;text-decoration:none}a:hover{text-decoration:underline}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(30px,4.4vw,65px);line-height:1.12}h2{font-size:clamp(24px,2.6vw,40px);line-height:1.2}h3{font-size:20px}p{line-height:1.55}
+header{position:relative;display:flex;justify-content:space-between;align-items:center;padding:17px 4vw 13px;max-width:1600px;margin:auto}
+.brand{display:flex;gap:12px;align-items:center;font-weight:bold;font-size:21px;color:#f6d89b}.brand .crest{width:43px;height:43px;display:grid;place-items:center;border:1px solid #aa783c;border-radius:50%;font-size:24px;background:radial-gradient(circle,#664a33,#241a27)}
+.bsd{color:#e7c17d;font-size:14px;font-weight:bold}
+.shell{max-width:1440px;margin:0 auto;padding:0 26px 16px;position:relative}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;padding:4px 0 16px;align-items:stretch}
+.step{min-width:0;color:#c0b8ad;background:transparent;border:1px solid #9e7b4a44;border-radius:10px;display:flex;gap:7px;justify-content:center;align-items:center;padding:10px 7px;font-weight:bold;font-size:clamp(12px,1.25vw,16px)}
+.step .num{font-size:12px;font-weight:bold;display:grid;place-items:center;background:#403044;color:#e7c193;border:1px solid #96784d7a;border-radius:50%;width:25px;height:25px;flex:none}
+.step.active{color:#1b131b;background:linear-gradient(140deg,#ffe5a6,#bb8c48);box-shadow:0 5px 25px #ffc76420}
+.step.active .num{color:#3b2530;background:#fff0c9;border-color:#a17439}.step.done{color:#ffe3aa;border-color:#a87545}
+.stage{position:relative;min-height:calc(100dvh - 167px);border:1px solid #c39b59a0;border-radius:20px;background:radial-gradient(ellipse at 50% 0%,#473147 0%,#241b2b 44%,#171522 100%);box-shadow:inset 0 0 70px #08050b78,var(--shadow);overflow:hidden}
+.stage:before{content:"";position:absolute;inset:5px;border-radius:15px;border:1px solid #b08a4850;pointer-events:none;z-index:0}
+.scene{display:none;position:relative;z-index:1;padding:clamp(18px,2.8vw,39px);animation:fade .32s ease}
+.scene.active{display:block}@keyframes fade{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+.kicker{font-size:13px;letter-spacing:.06em;color:#e6ba71;font-weight:bold;margin-bottom:8px}
+.heading{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:20px}
+.heading p{color:var(--muted);margin-top:7px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:normal;min-height:44px;padding:12px 19px;text-align:center;color:#281a21;border-radius:10px;font-weight:bold;background:linear-gradient(130deg,#f6dea0,#c79950);box-shadow:0 8px 18px #0c071d66}
+.btn:hover{background:linear-gradient(130deg,#fff1c8,#e6bc76);text-decoration:none;box-shadow:0 8px 25px #e0b35b25}
+.secondary{background:#30283b;border:1px solid #99774d80;color:#f8e2b8;box-shadow:none}
+.secondary:hover{background:#49405a;border-color:#dfb87b}.quiet{background:transparent;border:1px solid #a785573d;color:#dfc8a3;box-shadow:none}
+.quiet:hover{background:#ffffff10}.tiny{padding:8px 12px;min-height:36px;font-size:13px}.navrow{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-top:19px;padding-top:15px;border-top:1px solid #8c6b3b44}
+.sectionbox{background:linear-gradient(145deg,#342a3e,#211c2a);border:1px solid #86683d85;border-radius:15px;padding:20px}
+.note{color:#dfc9a6;font-size:14px;line-height:1.6}.subtle{color:var(--muted);font-size:14px;line-height:1.65}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:stretch}
+.demo-grid{display:grid;grid-template-columns:minmax(290px,1.52fr) minmax(220px,.65fr);gap:18px}
+.demo-board{background:radial-gradient(ellipse at 45% 10%,#242f52,#121b30);padding:17px;border-radius:14px;border:1px solid #a88b5577;overflow:hidden}
+.canvas-wrap{height:clamp(250px,42vh,425px);position:relative}
+canvas{width:100%;height:100%;display:block;touch-action:none}
+.sliderline{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 0 2px}.sliderline label{font-weight:bold;color:#efe0bd}.sliderline input{flex:1;min-width:150px;accent-color:#e5b866}.value{background:#fbe5ab1b;border:1px solid #c4a36666;padding:7px 10px;border-radius:8px;font-variant-numeric:tabular-nums;font-weight:bold;color:#ffe2a0}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:15px}.metric{border-radius:10px;background:#161624b0;border:1px solid #68718e77;padding:12px 8px;text-align:center;direction:ltr}.metric span{display:block;font-size:13px;color:#bdcad9}.metric strong{display:block;color:#ffe0a0;font-size:23px;margin-top:5px;font-variant-numeric:tabular-nums}
+.demo-caption{padding:2px 0 13px;display:flex;align-items:center;justify-content:space-between;gap:9px}.demo-caption b{font-size:17px;color:#f2d69d}
+.question{border-right:3px solid #d1a359;border-radius:8px;background:#d5ad6a10;padding:14px;margin-top:14px;line-height:1.6}
+.reveal{padding-top:16px;color:#aee6ca;line-height:1.7}.hidden,[hidden]{display:none!important}
+.bigstatement{font-size:clamp(21px,2.15vw,31px);line-height:1.55;color:#ffe7b1}
+.bank-tools{display:grid;grid-template-columns:1fr .8fr;gap:9px;margin-bottom:12px}
+input:not([type=range]):not([type=checkbox]):not([type=file]),textarea,select{width:100%;border:1px solid #b1925b55;border-radius:9px;color:#f7eee1;background:#171522;padding:12px 13px;outline:none;min-width:0}
+input::placeholder,textarea::placeholder{color:#a79eac}
+textarea{resize:vertical;min-height:84px;line-height:1.55}
+.bank-list{display:grid;gap:7px;max-height:44vh;min-height:200px;overflow:auto;padding:2px 2px 2px 7px;scrollbar-color:#9f794d #171522}
+.theorem{display:grid;gap:5px;text-align:right;width:100%;background:#262136;color:#f4efe9;border:1px solid #886d4a3d;border-radius:9px;padding:12px;line-height:1.5}.theorem .meta{color:#bca780;font-size:12px}.theorem:hover{background:#3a3045;border-color:#c6a26585}.theorem.selected{background:#54412f;border-color:#f0bd64;box-shadow:inset -3px 0 #f0bd64}
+.selected-area{display:flex;flex-direction:column;gap:14px;justify-content:space-between}
+.selected-area h3{color:#eec883}.selected-area .empty{color:#c9b7a0}
+.check{display:flex;gap:8px;align-items:center;line-height:1.5;cursor:pointer;font-size:14px}.check input{accent-color:#dcb477;width:19px;height:19px;flex:none}
+.field{display:block;margin-bottom:11px}.field label{display:block;color:#f8dca8;font-size:14px;font-weight:bold;margin-bottom:6px}.field small{display:block;color:#bdafba;margin-top:4px;font-size:12px;line-height:1.5}
+.fieldgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px 13px;align-content:start}
+.fields-toolbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;flex-wrap:wrap;gap:8px}.fields-toolbar h3{color:#f4dbad}.wide{grid-column:1/-1}
+.chosen-line{color:#ead2a0;line-height:1.5;margin-bottom:18px;padding:10px 13px;background:#f1c57111;border-radius:9px;border:1px solid #deb67633}
+.promptbox{min-height:235px!important;height:34vh;font-size:15px;line-height:1.65;resize:vertical}
+.prompt-caption{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.prompt-caption h3{color:#f4dbad}
+.provider-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0}
+.provider-card{display:flex;flex-direction:column;gap:9px;padding:15px;border:1px solid #8a704c88;border-radius:12px;background:linear-gradient(145deg,#30283a,#211c2a);min-width:0}
+.provider-name{display:flex;gap:10px;align-items:center;font-weight:bold;direction:ltr;justify-content:flex-end;font-size:19px}.provider-icon{display:grid;place-items:center;width:36px;height:36px;background:#fff1;border:1px solid #fff2;border-radius:9px;font-size:23px}.provider-card p{font-size:13px;color:#c7bcbf;min-height:40px}
+.provider-card .btn{width:100%;padding:9px 10px;font-size:14px}
+.live{border-left:3px solid #d6b06d;background:#f5cb7510;padding:14px;border-radius:10px;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-top:15px}
+.compare-layout{display:grid;grid-template-columns:minmax(255px,.65fr) minmax(0,1.4fr);gap:16px}
+.import-tabs{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:13px}.import-tabs button{padding:9px 11px;border-radius:8px;background:#2d253a;color:#f7e5c5;border:1px solid #997c4e66;font-size:13px}.import-tabs button.active{background:#ead09b;color:#271b26}.import-tabs button.loaded:after{content:" ✓";color:#82e4b4}.import-tabs button.active.loaded:after{color:#065e31}
+.filelabel{cursor:pointer;border:1px dashed #ca9c58a0;background:#bd905214;border-radius:10px;display:grid;place-items:center;padding:14px;color:#f8d58d;font-weight:bold;text-align:center;min-height:48px}.filelabel:hover{background:#f6d39724}
+.importarea{height:124px;min-height:100px!important;direction:ltr;text-align:left;font-family:monospace;font-size:13px}
+.status{min-height:20px;margin-top:10px;color:#b4e7c9;font-size:13px;line-height:1.5}.status.error{color:#ffb5a9}
+.results{display:grid;grid-template-columns:1fr;gap:10px}.results.dual{grid-template-columns:1fr 1fr}.preview{border:1px solid #b497654d;border-radius:13px;overflow:hidden;background:#151323;min-width:0}.previewbar{display:flex;align-items:center;gap:7px;justify-content:space-between;padding:9px;background:#33283e;color:#f4ddac;font-weight:bold;font-size:14px;flex-wrap:wrap}.previewbar select{width:auto!important;max-width:100%;font-size:12px;padding:7px!important;background:#20192a!important}
+iframe{width:100%;height:clamp(280px,45vh,470px);border:0;display:block;background:white}
+.placeholder{height:clamp(280px,45vh,470px);display:grid;place-items:center;text-align:center;padding:22px;color:#c0a98b;background:radial-gradient(ellipse,#2c253e,#171424)}
+.placeholder div{max-width:260px}.placeholder strong{display:block;font-size:20px;color:#e8cf99;margin-bottom:7px}.ribbon{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-top:13px}
+.checklist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;background:#1b1725;border:1px solid #98805b44;border-radius:10px;padding:12px;margin-top:12px}
+footer{max-width:1440px;margin:0 auto;display:flex;justify-content:space-between;gap:15px;padding:5px 29px 12px;color:#d6b779;font-size:13px}
+#curtain{position:fixed;inset:0;display:grid;place-items:center;z-index:20;isolation:isolate;overflow:hidden;background:#170c14;transition:visibility .2s;cursor:pointer}
+#curtain.open{pointer-events:none;background:transparent;visibility:hidden;transition:visibility 0s 1.4s}
+.curtain-half{position:absolute;top:0;bottom:0;width:50.3%;z-index:-1;background:linear-gradient(180deg,#100409 0%,#ffffff05 22%,#ffbe6b0e 56%,#08020b9a 100%),repeating-linear-gradient(90deg,#27030c 0%,#6d0b20 3%,#a1263c 6%,#7c142a 9%,#3b0512 13%,#2c0310 15%);box-shadow:inset 0 0 60px #110209;transition:transform 1.35s cubic-bezier(.65,.02,.22,1);border-bottom:10px ridge #ab7732}
+.curtain-half.left{left:0;border-right:3px solid #b66f43;transform:translateX(0)}.curtain-half.right{right:0;border-left:3px solid #b66f43;transform:translateX(0);background-position:0 0, 2% 0}
+#curtain.open .left{transform:translateX(-101%)}#curtain.open .right{transform:translateX(101%)}
+.curtain-valance{position:absolute;left:0;right:0;top:-46px;height:125px;z-index:2;background:repeating-radial-gradient(ellipse at 50% -15%,#2c0713 0%,#681323 28%,#ad3341 38%,#5b0e21 48%,#2c0713 65%);border-bottom:9px ridge #bc914e;border-radius:0 0 45% 45%;box-shadow:0 14px 28px #070206bc;pointer-events:none;transform-origin:top;transition:transform .8s .45s}
+#curtain.open .curtain-valance{transform:translateY(-130%)}
+.curtain-seal{position:relative;max-width:790px;min-width:0;text-align:center;padding:34px 28px 30px;margin:24px;border:1px solid #d9b66f9e;border-radius:100px 100px 22px 22px;background:radial-gradient(ellipse at 50% 40%,#401a2ae8,#1c1119f7 70%);box-shadow:0 10px 55px #070007c9,inset 0 0 35px #ce9b3d29;transition:opacity .35s,transform .5s;pointer-events:auto;color:#f9e4b2}
+#curtain.open .curtain-seal{opacity:0;transform:scale(.96);pointer-events:none}
+.curtain-seal:before{content:"";position:absolute;inset:7px;border:1px solid #bf974e64;border-radius:inherit;pointer-events:none}
+.curtain-seal .crown{font-size:54px;line-height:1.15;color:#f5d38a;text-shadow:0 2px 20px #fcb85466;margin-bottom:11px}
+.curtain-seal h1{color:#ffe4a9;text-shadow:0 3px 10px #100208;letter-spacing:-.025em;margin-bottom:10px}.curtain-seal p{color:#f1d9af;font-size:clamp(16px,2vw,21px);margin:8px 0 22px}.curtain-seal .btn{font-size:18px;min-height:54px;padding:12px 36px;border-radius:35px}
+.curtain-hint{color:#dec092;font-size:13px;margin-top:13px}
+.corner{position:absolute;z-index:2;top:20px;right:26px;color:#f3d48f;font-weight:bold}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);border:1px solid #d7b779;background:#282133;color:#ffe0a9;box-shadow:0 8px 36px #000a;z-index:30;border-radius:12px;padding:13px 20px;text-align:center;max-width:90vw;opacity:0;pointer-events:none;transition:opacity .2s}.toast.show{opacity:1}
+@media(max-width:850px){.shell{padding:0 12px 12px}.stage{min-height:calc(100dvh - 144px)}.scene{padding:19px 14px}.steps{gap:5px;padding-bottom:10px}.step{padding:9px 4px;min-height:48px}.step .num{display:none}.provider-grid{grid-template-columns:repeat(2,1fr)}.compare-layout{grid-template-columns:1fr}.demo-grid,.grid2{grid-template-columns:1fr}.canvas-wrap{height:330px}.heading{align-items:start}.bank-list{max-height:330px}.results.dual{grid-template-columns:1fr 1fr}.brand{font-size:18px}.curtain-valance{height:96px}}
+@media(max-width:520px){.brand .crest{width:34px;height:34px}.brand{font-size:17px}header{padding:10px 14px}.steps{grid-template-columns:repeat(5,minmax(0,1fr));gap:3px}.step{font-size:10.5px;line-height:1.3;padding:7px 3px}.scene{padding:16px 12px}.stage{border-radius:13px}.heading{display:block}.heading>.btn{margin-top:10px}.canvas-wrap{height:260px}.sectionbox{padding:14px}.metrics .metric strong{font-size:20px}.fieldgrid,.bank-tools,.provider-grid,.checklist{grid-template-columns:1fr}.provider-card p{min-height:0}.results.dual{grid-template-columns:1fr}.curtain-seal{margin:15px;padding:26px 17px}.curtain-seal .btn{padding:12px 25px}.navrow .btn{padding:11px 12px;font-size:13px}.promptbox{height:290px}.live{display:block}.live .btn{margin-top:10px}footer{padding:5px 14px 12px;font-size:11px}}
+@media(prefers-reduced-motion:reduce){*,*:before{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+.link-editor{padding:13px;border-radius:11px;background:#d7af6d12;border:1px solid #c6a05d65;margin-bottom:13px}
+.link-editor label{display:block;font-weight:bold;color:#ffe2a7;font-size:15px;margin-bottom:8px}
+.link-editor input{direction:ltr;text-align:left;font-size:14px}
+.link-editor .btn{width:100%;margin-top:9px}
+.link-editor .subtle{font-size:12px;margin-top:9px}
+.link-tools{display:flex;justify-content:space-between;gap:12px;align-items:center;margin:8px 0 0}
+.alt-import{border-top:1px solid #9b7b4d55;margin-top:10px;padding-top:11px}
+.alt-import summary{cursor:pointer;color:#e9c88e;font-weight:bold;font-size:14px;margin:0 0 10px}
+.frame-note{font-size:12px;line-height:1.6;padding:9px 11px;background:#291f2d;border-top:1px solid #a5875844;color:#dcc69d}
+.frame-note a{color:#f9d691;text-decoration:underline;font-weight:bold}
+.preview.expanded{position:fixed;inset:12px;z-index:60;display:flex;flex-direction:column;box-shadow:0 0 0 100vmax #08050de8}
+.preview.expanded iframe,.preview.expanded .placeholder{flex:1;height:auto;min-height:0}
+.preview.expanded .previewbar{flex:none}
+.previewbar .name{font-weight:700;white-space:nowrap}
+@media(max-width:520px){.preview.expanded{inset:5px}.previewbar{gap:4px}.previewbar .btn{font-size:12px;padding:6px 8px}.link-editor{padding:10px}}
+
+.avail-bar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:11px 12px;border-radius:10px;border:1px solid #a784514d;background:#191523;margin-bottom:13px}
+.avail-connection{display:flex;gap:8px;align-items:center;font-weight:bold;color:#ded1bc;font-size:14px}
+.avail-dot{width:10px;height:10px;border-radius:50%;background:#ddc18a;flex:none}
+.avail-connection[data-state="live"] .avail-dot{background:#75d9a4;box-shadow:0 0 12px #75d9a455}
+.avail-connection[data-state="error"] .avail-dot,.avail-connection[data-state="offline"] .avail-dot{background:#f1a28d}
+.avail-connection[data-state="loading"] .avail-dot{animation:livePulse 1.4s infinite}
+@keyframes livePulse{50%{opacity:.35}}
+.avail-counts{display:flex;gap:7px;flex-wrap:wrap;margin:0 0 12px}
+.avail-pill{display:inline-flex;align-items:center;gap:5px;flex:none;font-size:12px;font-weight:bold;padding:5px 8px;border:1px solid currentColor;border-radius:20px;line-height:1.2;white-space:nowrap}
+.avail-pill.free{color:#99e7b5;background:#428e571e}
+.avail-pill.taken{color:#ffab9d;background:#b8564920}
+.avail-pill.submitted{color:#a7d7ff;background:#4b85b822}
+.avail-pill.unknown{color:#c5bac2;background:#a99bac15}
+.avail-pill .dot{width:7px;height:7px;border-radius:50%;background:currentColor}
+.meta-row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:5px}
+.bank-filter-row{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 0 10px;flex-wrap:wrap}
+.bank-filter-row select{width:auto!important;flex:1;min-width:145px!important;padding:8px!important}
+#availabilityHint{margin:0 0 10px;font-size:12px;line-height:1.5;color:#cbbdb0}
+#selectedAvailability{margin-top:12px}
+#liveRetry{padding:7px 10px;min-height:32px}
+@media(max-width:520px){.avail-bar{padding:9px}.bank-filter-row{align-items:flex-start}.bank-filter-row select{min-width:0!important;width:100%!important;flex-basis:100%}}
+
+
+/* V5. A single cinematic stage, with five equal stations. No cards or horizontal scrolling. */
+:root{--ink:#fcf3e1;--gold:#ffd88c;--muted:#d7cbb6}
+body{background:radial-gradient(ellipse at 50% 5%,#50402b 0%,#221b29 37%,#0d1121 100%)}
+.steps{grid-template-columns:repeat(4,1fr)}
+.stage{background:radial-gradient(ellipse at 50% 2%,#58403f 0%,#241c2f 43%,#101525 85%);border-radius:11px;border:1px solid #ae8759a0;box-shadow:0 15px 45px #0006,inset 0 0 40px #0004}
+.stage:before{border:1px solid #d6a96637;border-radius:7px}
+.scene .kicker{display:none}
+.sectionbox{background:none;border:0;box-shadow:none;padding:10px 4px}
+.grid2>.sectionbox+.sectionbox{border-right:1px solid #b98f6140;padding-right:18px}
+.ai-theater{padding:23px 36px 18px;min-height:calc(100dvh - 160px);background:radial-gradient(ellipse at 50% 6%,#c9995140,transparent 46%),linear-gradient(180deg,#261b2d 0%,#10182a 46%,#1e1729 85%,#513724 100%);isolation:isolate}
+.ai-theater:before,.ai-theater:after{content:"";position:absolute;z-index:-1;top:0;bottom:0;width:35px;background:linear-gradient(180deg,#ffb68e18,#09030b55),repeating-linear-gradient(90deg,#2c0615 0%,#71152c 23%,#ba4053 40%,#601528 61%,#260614 82%,#540a20 100%);box-shadow:inset 0 0 8px #14020b;pointer-events:none}
+.ai-theater:before{left:0;border-right:2px solid #bb8b48}.ai-theater:after{right:0;border-left:2px solid #bb8b48}
+.theater-top{display:flex;align-items:center;justify-content:space-between;gap:17px;max-width:1180px;margin:0 auto}
+.theater-top h2{color:#ffe7b3;font-size:clamp(26px,3vw,44px);text-shadow:0 3px 12px #0007}
+.request-copy{min-height:48px;white-space:nowrap;font-size:17px;border-radius:28px;padding:11px 22px;background:linear-gradient(140deg,#fff1ca,#dfac59);box-shadow:0 5px 22px #eebb5433}
+.theater-theorem{font-size:14px;color:#e2d6c3;max-width:1180px;margin:8px auto 0;line-height:1.5}
+.theater-theorem:empty{display:none}
+#instructionPreview{margin:8px 0;min-height:165px}
+.stage-instruction{max-width:1180px;margin:17px auto 4px;font-size:14px;color:#d9c8ac;text-align:center}
+.podium-row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(10px,3.1vw,48px);width:100%;max-width:1180px;margin:auto;align-items:end;min-width:0;padding:10px 14px 14px;position:relative;isolation:isolate}
+.podium-row:after{content:"";position:absolute;height:45px;bottom:0;left:0;right:0;z-index:-1;background:linear-gradient(180deg,#88572c 0%,#624322 5%,#c6924f 10%,#653d21 22%,#362416 100%);border-top:2px solid #deac6a;border-radius:50% 50% 4px 4px / 25% 25% 4px 4px;box-shadow:0 10px 25px #0006}
+.podium{appearance:none;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;min-width:0;min-height:clamp(112px,15vh,145px);padding:9px 1px 7px;border:0;background:transparent;color:#f8ead1;isolation:isolate}
+.podium:before{content:"";position:absolute;z-index:-1;top:-18px;left:0;right:0;bottom:9px;background:linear-gradient(180deg,#f9d88d2b,transparent 93%);clip-path:polygon(43% 0,57% 0,100% 100%,0 100%);opacity:.8;transition:opacity .18s}
+.podium:hover:before,.podium.active:before{opacity:1;background:linear-gradient(180deg,#ffe5a055,#ffe8ad20 87%,transparent)}
+.podium-icon{display:grid;place-items:center;width:clamp(45px,6.2vw,78px);aspect-ratio:1;border-radius:50%;font-size:clamp(29px,4vw,47px);background:radial-gradient(ellipse at 37% 22%,#4c465b,#191b30 65%,#141424);border:1px solid #d2b67a;box-shadow:0 5px 20px #060714a0,inset 0 0 7px #d7b68430;margin-bottom:8px;transition:transform .2s}
+.podium:hover .podium-icon{transform:translateY(-3px)}.podium.active .podium-icon{box-shadow:0 0 26px #ffd08d85,0 4px 20px #0007;border:2px solid #ffe4ad}
+.podium-name{font-size:clamp(13px,1.9vw,20px);font-weight:700;direction:ltr;white-space:nowrap;line-height:1.2;text-shadow:0 2px 6px #000;width:100%;text-align:center}
+.podium-base{height:16px;width:100%;max-width:155px;margin-top:8px;border-radius:50% 50% 4px 4px / 30% 30% 4px 4px;background:linear-gradient(180deg,#f0c981 0 2px,#c08b48 2px 5px,#7f4b27 5px 13px,#c4914c 13px 16px);box-shadow:0 4px 8px #000a}
+.podium.active .podium-base{background:linear-gradient(180deg,#fff1cb,#e8bb67 36%,#9d6532 80%,#ffe2a1)}
+.podium.loaded .podium-icon:after{content:"✓";position:absolute;top:7px;right:10%;width:22px;height:22px;display:grid;place-items:center;border-radius:50%;border:1px solid #b9edca;background:#267e58;color:white;font-size:13px;box-shadow:0 2px 10px #05160d90}
+.cinema-proscenium{position:relative;max-width:1150px;margin:17px auto 0;background:#15192b;border:2px solid #e0b473;border-radius:10px 10px 5px 5px;box-shadow:0 3px 0 #885b34,0 0 0 5px #392820,0 0 0 6px #ba8b4c,0 14px 30px #0008;overflow:hidden}
+.cinema-proscenium:before{content:"";pointer-events:none;position:absolute;z-index:2;inset:0;border:1px solid #f1c98444;border-radius:9px}
+.single-placeholder{display:grid;place-items:center;min-height:clamp(295px,43vh,510px);padding:20px;position:relative;background:radial-gradient(ellipse at 50% 0%,#384b69b0,transparent 60%),linear-gradient(145deg,#23314b,#0f162b 75%);text-align:center}
+.screen-welcome,.return-screen{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;max-width:660px}
+.single-placeholder h3{font-size:clamp(24px,3.1vw,36px);color:#fff0d0;text-shadow:0 2px 8px #0007}
+.single-placeholder p{font-size:clamp(14px,1.65vw,18px);line-height:1.5;color:#ded9d0;max-width:550px}
+.film-projector{display:grid;place-items:center;width:70px;height:70px;border-radius:50%;border:1px solid #e9bb6d99;color:#ffde97;font-size:39px;background:#f5c67b12;box-shadow:0 0 35px #d8a8551c}
+.upload-product{font-size:17px;padding:12px 26px;border-radius:27px;min-height:46px;cursor:pointer}
+.text-action{color:#edc989;background:none;border:0;text-decoration:underline;font-size:14px;padding:5px 8px;cursor:pointer;line-height:1.45}
+.link-area{width:100%;max-width:550px;text-align:right;padding:8px 0}
+.link-area label{display:block;font-size:13px;color:#e6d7b8;line-height:1.4;margin-bottom:6px}
+.link-row{display:flex;gap:8px;align-items:center}
+.link-row input{direction:ltr;text-align:left;background:#0f1527!important;border:1px solid #a7906655!important;min-width:0;flex:1}
+.link-row .btn{min-height:43px;white-space:nowrap}
+.screen-top{display:flex;gap:8px;align-items:center;justify-content:flex-end;padding:10px 12px;background:linear-gradient(180deg,#3b3040,#241b30);border-bottom:1px solid #bc915866}
+.screen-top strong{margin-left:auto;color:#ffe6ad;font-size:17px}.screen-top .btn{padding:8px 13px;min-height:36px;font-size:13px}
+.cinema-proscenium iframe{height:clamp(330px,55vh,680px);width:100%;display:block;border:0;background:#fff}
+.frame-note{color:#dcc9a7;padding:10px 12px;font-size:13px;margin:0;background:#251c2f}
+.stage-status{font-size:13px;color:#b7e8c8;text-align:center;margin:13px 0 0;min-height:0}.stage-status:empty{display:none}
+.theater-footer{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:18px auto 0;max-width:1150px}
+.product-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.avail-connection[data-state="offline"],.avail-connection[data-state="error"],.avail-connection[data-state="idle"]{color:#f4ce91}
+.avail-pill .dot{flex:none}
+@media(max-width:850px){.ai-theater{padding:17px 20px 20px}.ai-theater:before,.ai-theater:after{width:15px}.grid2>.sectionbox+.sectionbox{border-right:0;padding-right:4px;border-top:1px solid #b98f6140;padding-top:14px}}
+@media(max-width:520px){
+ .shell{padding:0 7px 9px}.stage{border-radius:7px}.stage:before{border-radius:4px}.steps{grid-template-columns:repeat(4,1fr);gap:4px}.step{font-size:11px;min-height:39px}
+ .ai-theater{padding:15px 9px 15px;min-height:calc(100dvh - 112px)}.ai-theater:before,.ai-theater:after{width:5px;border-width:1px}.theater-top{gap:6px;align-items:center;flex-wrap:wrap;justify-content:center}.theater-top h2{font-size:25px}.request-copy{font-size:14px;min-height:42px;padding:10px 14px}.theater-theorem{font-size:12.5px;text-align:center}
+ .stage-instruction{font-size:12px;margin:14px auto 3px}.podium-row{grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;padding:5px 0 10px}.podium{min-height:85px;padding:4px 0 5px}.podium-icon{width:34px;font-size:23px;margin-bottom:5px}.podium-name{font-size:clamp(9px,2.75vw,12px);letter-spacing:-.025em}.podium-base{height:11px;margin-top:5px}.podium.loaded .podium-icon:after{width:16px;height:16px;font-size:11px;top:0;right:0}.podium-row:after{height:29px}
+ .cinema-proscenium{margin:13px auto 0;border-radius:6px;box-shadow:0 0 0 3px #392820,0 0 0 4px #b69055,0 10px 22px #0008}
+ .single-placeholder{padding:17px 12px;min-height:290px}.screen-welcome,.return-screen{gap:10px}.single-placeholder h3{font-size:23px}.single-placeholder p{font-size:14px}.film-projector{width:54px;height:54px;font-size:32px}.upload-product{font-size:15px;padding:11px 17px}.text-action{font-size:13px}.link-area label{font-size:12px}.link-row .btn{font-size:13px;padding:9px 12px}.screen-top{padding:7px;gap:5px}.screen-top strong{font-size:14px}.screen-top .btn{font-size:12px;padding:7px 9px}.cinema-proscenium iframe{height:55dvh;min-height:310px}.theater-footer{margin-top:14px;gap:6px}.theater-footer .btn{font-size:12px;padding:8px 10px}
+}
+
+/* V6: the default flow ends at the official assignment; comparison is optional. */
+.primary-screen{min-height:clamp(300px,39vh,450px);padding:24px 14px}
+.primary-screen .screen-welcome{max-width:900px;width:100%;gap:18px}
+.creation-steps{display:flex;align-items:center;justify-content:center;width:100%;gap:clamp(10px,2.75vw,35px);padding:5px 0}
+.creation-step{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:6px;flex:1;min-width:0;max-width:220px;text-align:center}
+.creation-step .creation-icon{display:grid;place-items:center;border-radius:50%;background:radial-gradient(ellipse at 40% 15%,#c2944b41,#4b435529);border:1px solid #dbb57599;box-shadow:0 5px 14px #080b1b80;width:56px;height:56px;color:#ffe2a2;font-size:29px;margin-bottom:3px}
+.creation-step strong{font-size:clamp(15px,1.9vw,20px);color:#f4e5c3;line-height:1.25}
+.creation-step small{font-size:13px;color:#bfb9be;line-height:1.3}
+.creation-arrow{font-size:35px;font-weight:bold;color:#c6985e;flex:none}
+.assignment-button{font-size:17px;min-height:50px;padding:12px 27px;border-radius:28px;box-shadow:0 6px 22px #d5ad6430}
+.optional-compare{color:#d3be9d;font-size:12px;transition:color .15s}
+.optional-compare:hover{color:#ffdd9a}
+.comparison-heading{background:linear-gradient(90deg,#2e263b,#4c3548);display:flex;justify-content:space-between;gap:10px;align-items:center;padding:13px 18px}
+.comparison-heading h3{color:#ffe5b2;margin-bottom:5px;font-size:22px}.comparison-heading p{font-size:13px;color:#d8cdbb}
+.choose-comparison{display:flex;justify-content:center;padding:20px 12px 12px}.compare-screen .stage-status{margin:5px 10px 10px}
+.comparison-tabs{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:12px;background:#201a2c;border-top:1px solid #a9804c55}
+.comparison-tabs button{background:#493a4b;color:#ffe7bd;border:1px solid #c39d6866;padding:10px 15px;border-radius:9px;font-size:14px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.comparison-tabs button.active{background:#f0c77c;color:#261a23;border-color:#ffe5aa}
+.comparison-hint{padding:10px 12px;font-size:13px;color:#d6c8b1;background:#271e2e;text-align:center}
+@media(max-width:520px){.primary-screen{min-height:270px;padding:22px 9px}.primary-screen .screen-welcome{gap:15px}.creation-steps{gap:6px}.creation-step .creation-icon{width:40px;height:40px;font-size:23px}.creation-step strong{font-size:12.5px}.creation-step small{font-size:10.5px}.creation-arrow{font-size:22px}.assignment-button{font-size:15px;min-height:43px;padding:10px 19px}.comparison-heading{padding:12px 10px;align-items:flex-start}.comparison-heading h3{font-size:19px}.comparison-heading p{font-size:12px}.comparison-heading .btn{white-space:nowrap}.comparison-tabs{padding:9px;gap:5px}.comparison-tabs button{font-size:12px;padding:8px 10px}}
+</style>
+</head>
+<body>
+<div id="curtain" role="button" tabindex="0" aria-label="פתחו את הווילון">
+ <div class="curtain-half left"></div><div class="curtain-half right"></div><div class="curtain-valance"></div>
+ <div class="corner">בס״ד</div>
+ <div class="curtain-seal">
+  <div class="crown">♛</div>
+  <h1>ממלכת ההמחשה</h1>
+  <p>מהמשפט הגיאומטרי לחוויה אינטראקטיבית</p>
+  <button class="btn" id="openCurtain">פותחים את הווילון <span aria-hidden="true">✦</span></button>
+  <div class="curtain-hint">סדנת יצירה למורי מתמטיקה · 4–5 יחידות</div>
+ </div>
+</div>
+<header><div class="bsd">בס״ד</div><div class="brand"><span class="crest">♛</span> ממלכת ההמחשה <small style="font-size:11px;color:#c4a76c">V6</small></div><button class="btn quiet tiny" id="closeCurtain" aria-label="חזרה למסך הפתיחה">פתיחה</button></header>
+<main class="shell">
+ <nav class="steps" aria-label="שלבי הסדנה">
+  <button class="step active" data-step="0"><span class="num">1</span> חווים</button>
+  <button class="step" data-step="1"><span class="num">2</span> בוחרים משפט</button>
+  <button class="step" data-step="2"><span class="num">3</span> מתכננים</button>
+  <button class="step" data-step="4"><span class="num">4</span> במת AI</button>
+ </nav>
+ <div class="stage">
+  <section class="scene active" id="scene0">
+   <div class="heading"><div><div class="kicker">ההמחשה הראשונה שלנו</div><h2>מה הופך משפט להמחשה אינטראקטיבית?</h2><p>הזיזו את הסרגל. שימו לב מה משתנה ומה נשאר קבוע.</p></div><button class="btn secondary" id="useDemo">ניצור בעקבות הדוגמה ←</button></div>
+   <div class="demo-grid">
+    <div class="demo-board">
+     <div class="demo-caption"><b>קטע אמצעים במשולש</b><button class="btn quiet tiny" id="demoReset">איפוס</button></div>
+     <div class="canvas-wrap"><canvas id="triangleCanvas" aria-label="משולש ABC עם קטע האמצעים DE"></canvas></div>
+     <div class="sliderline"><label for="demoSlider">שינוי צורת המשולש</label><input id="demoSlider" type="range" min="0" max="100" value="48"><output id="sliderValue" class="value">48%</output></div>
+     <div class="metrics"><div class="metric"><span>BC</span><strong id="bcLen">—</strong></div><div class="metric"><span>DE</span><strong id="deLen">—</strong></div><div class="metric"><span>DE / BC</span><strong id="ratio">½</strong></div></div>
+    </div>
+    <div class="sectionbox">
+     <div class="kicker">משפט</div><p class="bigstatement">קטע אמצעים במשולש מקביל לצלע השלישית ושווה למחציתה.</p>
+     <div class="question"><strong>לפני שמגלים:</strong><br>מה קרה לאורך הקטע DE כשהזזתם את הסרגל? מה נשאר נכון בכל מצב?</div>
+     <button class="btn secondary" style="margin-top:14px;width:100%" id="revealBtn">חשיפת התובנה</button>
+     <p class="reveal hidden" id="revealText">צורת המשולש ואורכי הקטעים משתנים, אבל D ו־E נשארות אמצעי צלעות. לכן DE ∥ BC ו־DE = ½BC. ההמחשה מסייעת לגלות את הקשר; היא אינה תחליף להוכחה.</p>
+     <p class="subtle" style="margin-top:18px">זו דוגמת תרגול מוכנה מראש. בהמשך תיצרו אחת משלכם, בלי לכתוב קוד.</p>
+    </div>
+   </div>
+   <div class="navrow"><button class="btn quiet" onclick="showCurtain()">↻ לפתיחה</button><button class="btn" data-next="1">לבחירת משפט ←</button></div>
+  </section>
+  <section class="scene" id="scene1">
+   <div class="heading"><div><div class="kicker">מאגר ההשתלמות</div><h2>איזה משפט נרצה להמחיש?</h2><p>בחרו משפט מתוך המאגר המקורי. מצב הסעיפים מתעדכן מהמאגר המשותף בזמן אמת.</p></div><a class="btn secondary" target="_blank" rel="noopener noreferrer" href="https://idanahvan-commits.github.io/math-workshop-2026/geometry-theorems-v3.html">בדיקת משפטים פנויים במאגר ↗</a></div>
+   <div class="grid2">
+    <div class="sectionbox">
+     <div class="avail-bar">
+      <div id="availabilityConnection" class="avail-connection" data-state="idle" role="status"><span class="avail-dot"></span><span id="availabilityMessage">צילום מצב · 24.12.2026</span></div>
+      <button class="btn quiet tiny" id="liveRetry">↻ רענון</button>
+     </div>
+     <div class="avail-counts" aria-label="מצב הסעיפים במאגר">
+      <span class="avail-pill free"><span class="dot"></span> פנויים <strong id="freeTotal">—</strong></span>
+      <span class="avail-pill taken"><span class="dot"></span> תפוסים <strong id="takenTotal">—</strong></span>
+      <span class="avail-pill submitted"><span class="dot"></span> הוגשו <strong id="submittedTotal">—</strong></span>
+     </div>
+     <p id="availabilityHint">צילום מצב מהאתר הרשמי, 24.12.2026 בשעה 12:36. בעת חיבור לשרת המצב מתעדכן בזמן אמת.</p>
+     <div class="bank-tools"><input id="search" type="search" placeholder="חיפוש משפט או מושג..." aria-label="חיפוש משפט"><select id="group" aria-label="סינון לפי נושא"></select></div>
+     <div class="bank-filter-row"><label class="check"><input id="onlyTheorems" type="checkbox" checked> רק משפטים</label><select id="statusFilter" aria-label="סינון לפי זמינות"><option value="all">כל המצבים</option><option value="free">פנויים בלבד</option><option value="taken">תפוסים, טרם הוגשו</option><option value="submitted">המחשה הוגשה</option></select><span class="subtle" id="resultCount"></span></div>
+     <div id="bankList" class="bank-list"></div>
+    </div>
+    <div class="sectionbox selected-area">
+     <div><h3>המשפט שבחרתי</h3><div id="selectedMeta" class="subtle" style="margin:10px 0"></div><p id="selectedText" class="bigstatement empty">עדיין לא נבחר משפט.</p><div id="selectedAvailability" hidden></div><p class="note" id="selectedHint" style="margin-top:14px">בחרו סעיף כדי לראות את מצבו. שריון והגשה מתבצעים רק באתר הרשמי.</p>
+     <label class="check" style="margin-top:15px"><input id="confirmed" type="checkbox"> שריינתי את הסעיף באתר הרשמי (לא נדרש לתרגול).</label></div>
+     <div><button id="chooseDemo" class="btn secondary" style="width:100%;margin-bottom:8px">בחירת דוגמת התרגול: קטע אמצעים</button><button id="nextPlan" class="btn" style="width:100%" disabled>לתכנון ההמחשה ←</button></div>
+    </div>
+   </div><div class="navrow"><button class="btn quiet" data-next="0">→ חזרה לדוגמה</button><span class="subtle">קריאה בלבד · אין שריון או הגשה מכאן.</span></div>
+  </section>
+  <section class="scene" id="scene2">
+   <div class="heading"><div><div class="kicker">המורה הוא המעצב</div><h2>מה אנחנו רוצים שהתלמיד יחווה?</h2><p>כתבו בשפה רגילה. הפרומפט ייבנה מהבחירות שלכם.</p></div></div>
+   <div class="chosen-line" id="planStatement">בחרו משפט תחילה</div>
+   <div class="grid2">
+    <div class="sectionbox">
+     <div class="fields-toolbar"><h3>עיצוב ההמחשה</h3><button class="btn secondary tiny" id="fillDemo">מילוי דוגמה מוכנה</button></div>
+     <div class="fieldgrid">
+      <div class="field"><label for="grade">קהל יעד</label><input id="grade" placeholder="למשל: כיתה ט׳"></div>
+      <div class="field"><label for="start">מה נראה בהתחלה?</label><textarea id="start" placeholder="צורה, נקודות, קטעים, סימונים..."></textarea></div>
+      <div class="field"><label for="change">מה סרגל ההזזה ישנה?</label><textarea id="change" placeholder="גודל זווית, מיקום נקודה, אורך צלע..."></textarea></div>
+      <div class="field"><label for="stay">מה נשאר קבוע?</label><textarea id="stay" placeholder="יחס, שוויון, מקבילות, סכום..."></textarea></div>
+      <div class="field"><label for="discover">מה התלמיד יגלה או יסיק?</label><textarea id="discover" placeholder="נסחו שאלה לחקר או גילוי"></textarea></div>
+      <div class="field"><label for="style">איך ההמחשה תיראה?</label><textarea id="style" placeholder="רקע נקי, צבעים ברורים, מינימום מלל..."></textarea></div>
+     </div>
+    </div>
+    <div class="sectionbox">
+     <div class="prompt-caption"><h3>הבקשה ל־AI</h3><button class="btn secondary tiny" id="regenerate">רענון מהתכנון</button></div>
+     <p class="subtle" style="margin-bottom:8px">אפשר לערוך את הבקשה עצמה לפני שמעבירים אותה.</p>
+     <textarea class="promptbox" id="prompt" aria-label="פרומפט לעריכה" placeholder="כאן ייבנה הפרומפט..."></textarea>
+     <div class="ribbon"><button class="btn secondary" id="copyPrompt">העתקת הבקשה</button><button class="btn" id="play">▶ לבמת ה־AI</button></div>
+    </div>
+   </div><div class="navrow"><button class="btn quiet" data-next="1">→ בחירת משפט אחר</button><span class="subtle">בקשה מפורטת יותר עוזרת לקבל תוצר מדויק יותר.</span></div>
+  </section>
+  <section class="scene ai-theater" id="scene4">
+   <div class="theater-top">
+    <h2>יוצרים המחשה</h2>
+    <button class="btn request-copy" id="copyPrompt2">⧉ העתקת הבקשה ל־AI</button>
+   </div>
+   <p id="theaterTheorem" class="theater-theorem"></p>
+   <textarea id="instructionPreview" hidden readonly aria-label="הבקשה להעתקה"></textarea>
+   <p class="stage-instruction">בחרו כלי AI. הבקשה תועתק והכלי ייפתח.</p>
+   <div id="providers" class="podium-row" aria-label="כלי בינה מלאכותית"></div>
+   <div class="cinema-proscenium" id="mainScreen">
+    <div class="single-placeholder primary-screen">
+     <div class="screen-welcome">
+      <h3 id="returnTitle">מהרעיון לתוצר</h3>
+      <div class="creation-steps" aria-label="שלושה צעדים ליצירה והגשה">
+       <div class="creation-step"><span class="creation-icon" aria-hidden="true">⧉</span><strong>הדביקו ושלחו</strong><small>את הבקשה בצ׳אט</small></div>
+       <span class="creation-arrow" aria-hidden="true">‹</span>
+       <div class="creation-step"><span class="creation-icon" aria-hidden="true">↓</span><strong>הורידו את ההמחשה</strong><small>כקובץ HTML למחשב</small></div>
+       <span class="creation-arrow" aria-hidden="true">‹</span>
+       <div class="creation-step"><span class="creation-icon" aria-hidden="true">✓</span><strong>הגישו את המטלה</strong><small>באתר הרשמי</small></div>
+      </div>
+      <a class="btn assignment-button" target="_blank" rel="noopener noreferrer" href="https://idanahvan-commits.github.io/math-workshop-2026/geometry-theorems-v3.html">מעבר להגשת המטלה ↗</a>
+      <button class="text-action" id="launchSelected" hidden>פתיחה חוזרת של הכלי ↗</button>
+     </div>
+    </div>
+   </div>
+   <div class="cinema-proscenium compare-screen" id="comparisonScreen" hidden>
+    <div class="comparison-heading"><div><h3>השוואת תוצרים</h3><p>בחרו כמה קובצי HTML שנוצרו מאותה בקשה. הקבצים נשארים במכשיר שלכם.</p></div><button class="btn quiet tiny" id="closeComparison">✕ חזרה</button></div>
+    <div class="choose-comparison"><label class="btn upload-product" for="fileInput">בחירת קובצי HTML</label><input type="file" id="fileInput" multiple accept=".html,.htm,text/html" hidden></div>
+    <div class="status stage-status" id="importStatus" role="status"></div>
+    <div id="comparisonTabs" class="comparison-tabs" aria-label="בחירת המחשה להשוואה" hidden></div>
+    <iframe id="frame0" title="תצוגת ההמחשה להשוואה" sandbox="allow-scripts" referrerpolicy="no-referrer" hidden></iframe>
+    <p id="comparisonHint" class="comparison-hint" hidden>לחצו על קובץ אחר כדי לראות את ההבדלים על אותו מסך.</p>
+   </div>
+   <div class="theater-footer"><button class="btn quiet tiny" data-next="2">→ חזרה לתכנון</button><button class="btn quiet tiny optional-compare" id="toggleComparison">השוואת תוצרים</button></div>
+  </section>
+ </div>
+</main>
+<footer><span>ממלכת התבונה · סדנת יצירה</span><span>עידן אחוון</span></footer>
+<div class="toast" id="toast" role="status"></div>
+<script type="application/json" id="bankData">[{"kind":"מושגים","text":"זוויות צמודות, זוויות קדקודיות, חוצה זווית, זוויות מתחלפות ומתאימות בין ישרים.","page":1,"id":"g01s01","group":"זוויות"},{"kind":"משפט","text":"סכום זוויות צמודות הוא 180°.","page":1,"id":"g01s02","group":"זוויות"},{"kind":"משפט","text":"זוויות קדקודיות שוות זו לזו.","page":1,"id":"g01s03","group":"זוויות"},{"kind":"הגדרה","text":"ישר (או קטע) ניצב לישר (או קטע) אחר אם הם נחתכים בזווית ישרה.","page":1,"id":"g02s01","group":"ניצב, מרחק וישרים מקבילים"},{"kind":"הגדרה","text":"מרחק של נקודה מישר הוא אורכו של הניצב לישר מאותה נקודה.","page":1,"id":"g02s02","group":"ניצב, מרחק וישרים מקבילים"},{"kind":"הגדרה","text":"ישרים מקבילים הם ישרים שאינם נחתכים.","page":1,"id":"g02s03","group":"ניצב, מרחק וישרים מקבילים"},{"kind":"משפט","text":"אורך האנך מנקודה על ישר לישר המקביל לו, קבוע.","page":1,"id":"g02s04","group":"ניצב, מרחק וישרים מקבילים"},{"kind":"משפט","text":"זוויות מתחלפות בין ישרים מקבילים שוות זו לזו.","page":1,"id":"g02s05","group":"ניצב, מרחק וישרים מקבילים"},{"kind":"משפט","text":"אם שתי זוויות מתחלפות בין שני ישרים שוות זו לזו, אזי שני הישרים מקבילים זה לזה.","page":1,"id":"g02s06","group":"ניצב, מרחק וישרים מקבילים"},{"kind":"משפט","text":"זוויות מתאימות בין ישרים מקבילים שוות זו לזו.","page":1,"id":"g02s07","group":"ניצב, מרחק וישרים מקבילים"},{"kind":"משפט","text":"אם שתי זוויות מתאימות בין שני ישרים שוות זו לזו, אזי שני הישרים מקבילים זה לזה.","page":1,"id":"g02s08","group":"ניצב, מרחק וישרים מקבילים"},{"kind":"מושגים","text":"צלע, זווית פנימית במשולש, זווית חיצונית למשולש, גובה לצלע, תיכון לצלע, חוצה זווית במשולש, היקף, שטח.","page":1,"id":"g03s01","group":"משולשים – כללי"},{"kind":"נוסחה","text":"שטח משולש: מחצית מכפלת צלע בגובה לצלע זו.","page":1,"id":"g03s02","group":"משולשים – כללי"},{"kind":"משפט","text":"סכום זוויות במשולש הוא 180°.","page":1,"id":"g03s03","group":"משולשים – כללי"},{"kind":"משפט","text":"זווית חיצונית למשולש שווה לסכום הזוויות הפנימיות שאינן צמודות לה.","page":1,"id":"g03s04","group":"משולשים – כללי"},{"kind":"משפט","text":"סכום שתי צלעות במשולש גדול מהצלע השלישית.","page":1,"id":"g03s05","group":"משולשים – כללי"},{"kind":"משפט","text":"אם במשולש שתי צלעות שונות זו מזו, אז מול הצלע הגדולה מביניהן ממוקמת הזווית הגדולה.","page":1,"id":"g03s06","group":"משולשים – כללי"},{"kind":"משפט","text":"אם במשולש שתי זוויות שונות זו מזו, אז מול הזווית הגדולה מביניהן ממוקמת הצלע הגדולה.","page":2,"id":"g03s07","group":"משולשים – כללי"},{"kind":"משפט","text":"התיכון מחלק את המשולש לשני משולשים שווי שטח.","page":2,"id":"g03s08","group":"משולשים – כללי"},{"kind":"הגדרה","text":"שני משולשים נקראים חופפים אם אפשר להניח את אחד מהם על האחר כך שיכסה אותו בדיוק.","page":2,"id":"g04s01","group":"משולשים חופפים ומשולשים דומים"},{"kind":"הגדרה","text":"משולשים דומים הם משולשים שבהם לכל זווית במשולש אחד יש זווית ששווה לה במשולש האחר, וקיים יחס שווה בין שלושת זוגות הצלעות המתאימות (צלעות מתאימות נמצאות מול זוויות שוות). יחס זה נקרא יחס הדמיון.","page":2,"id":"g04s02","group":"משולשים חופפים ומשולשים דומים"},{"kind":"משפט","text":"אם שתי צלעות במשולש אחד שוות לשתי צלעות במשולש אחר, וגם הזוויות הכלואות בין הצלעות שוות זו לזו, אז המשולשים חופפים (צלע-זווית-צלע).","page":2,"id":"g04s03","group":"משולשים חופפים ומשולשים דומים"},{"kind":"משפט","text":"אם שתי זוויות במשולש אחד שוות לשתי זוויות במשולש אחר, וגם הצלעות הנמצאות בין הזוויות שוות זו לזו, אז המשולשים חופפים (זווית-צלע-זווית).","page":2,"id":"g04s04","group":"משולשים חופפים ומשולשים דומים"},{"kind":"משפט","text":"אם שלוש צלעות במשולש אחד שוות לשלוש צלעות במשולש אחר אז שני המשולשים חופפים (צלע-צלע-צלע).","page":2,"id":"g04s05","group":"משולשים חופפים ומשולשים דומים"},{"kind":"משפט","text":"אם שתי צלעות במשולש אחד שוות לשתי צלעות במשולש אחר, ואם הזווית שמול הצלע הגדולה (בין השתיים) במשולש האחד שווה לזווית המתאימה לה במשולש האחר אזי שני המשולשים חופפים זה לזה (צלע-צלע-זווית מול הצלע הגדולה מביניהן).","page":2,"id":"g04s06","group":"משולשים חופפים ומשולשים דומים"},{"kind":"משפט","text":"אם לשני משולשים זוויות שוות, אז הם דומים.","page":2,"id":"g04s07","group":"משולשים חופפים ומשולשים דומים"},{"kind":"משפט","text":"היחס בין שטחם של שני משולשים דומים הוא ריבועו של יחס הדמיון ביניהם.","page":2,"id":"g04s08","group":"משולשים חופפים ומשולשים דומים"},{"kind":"מושגים","text":"בסיס, שוק, זווית ראש, זווית בסיס.","page":2,"id":"g05s01","group":"משולש שווה שוקיים"},{"kind":"הגדרה","text":"משולש ששתיים מצלעותיו שוות זו לזו.","page":2,"id":"g05s02","group":"משולש שווה שוקיים"},{"kind":"הגדרה","text":"הצלעות השוות נקראות שוקיים והצלע השלישית נקראת בסיס. הזוויות שמול השוקיים נקראות זוויות הבסיס. הזווית שמול הבסיס נקראת זווית הראש.","page":2,"id":"g05s03","group":"משולש שווה שוקיים"},{"kind":"משפט","text":"במשולש שווה שוקיים זוויות הבסיס שוות זו לזו.","page":2,"id":"g05s04","group":"משולש שווה שוקיים"},{"kind":"משפט","text":"משולש שבו שתי זוויות שוות הוא משולש שווה שוקיים.","page":2,"id":"g05s05","group":"משולש שווה שוקיים"},{"kind":"משפט","text":"במשולש שווה שוקיים חוצה זווית הראש, הגובה לבסיס והתיכון לבסיס מתלכדים.","page":2,"id":"g05s06","group":"משולש שווה שוקיים"},{"kind":"משפט","text":"משולש שבו חוצה זווית מתלכד עם גובה הוא משולש שווה שוקיים.","page":2,"id":"g05s07","group":"משולש שווה שוקיים"},{"kind":"משפט","text":"משולש שבו תיכון מתלכד עם גובה הוא משולש שווה שוקיים.","page":2,"id":"g05s08","group":"משולש שווה שוקיים"},{"kind":"משפט","text":"משולש שבו תיכון מתלכד עם חוצה זווית הוא משולש שווה שוקיים.","page":2,"id":"g05s09","group":"משולש שווה שוקיים"},{"kind":"מושגים","text":"ניצב, יתר.","page":2,"id":"g06s01","group":"משולש ישר זווית"},{"kind":"משפט","text":"משפט פיתגורס: במשולש ישר זווית סכום ריבועי הניצבים שווה לריבוע היתר.","page":2,"id":"g06s02","group":"משולש ישר זווית"},{"kind":"משפט","text":"שני משולשים ישרי זווית שלהם ניצב שווה ויתר שווה חופפים זה לזה.","page":2,"id":"g06s03","group":"משולש ישר זווית"},{"kind":"משפט","text":"במשולש ישר זווית התיכון ליתר שווה למחצית היתר.","page":3,"id":"g06s04","group":"משולש ישר זווית"},{"kind":"משפט","text":"משולש שבו התיכון שווה למחצית הצלע אותה הוא מחלק, הוא משולש ישר זווית.","page":3,"id":"g06s05","group":"משולש ישר זווית"},{"kind":"הגדרה","text":"הדלתון הוא מרובע שלו שני זוגות זרים של צלעות סמוכות השוות זו לזו.","page":3,"id":"g07s01","group":"דלתון"},{"kind":"הגדרה","text":"קדקוד של הדלתון, שהוא נקודת חיתוך של שתי צלעות (סמוכות) השוות זו לזו, נקרא קדקוד ראשי, והזווית בקדקוד זה נקראת זווית ראש. הזוויות בשני הקדקודים האחרים נקראות זוויות צד. האלכסון המחבר שני קדקודים ראשיים בדלתון נקרא האלכסון הראשי. האלכסון האחר נקרא האלכסון המשני.","page":3,"id":"g07s02","group":"דלתון"},{"kind":"נוסחה","text":"שטח דלתון: מחצית המכפלה של האלכסונים.","page":3,"id":"g07s03","group":"דלתון"},{"kind":"משפט","text":"זוויות הצד בדלתון שוות זו לזו.","page":3,"id":"g07s04","group":"דלתון"},{"kind":"משפט","text":"האלכסון הראשי של הדלתון חוצה את זוויות הראש, חוצה את האלכסון המשני ומאונך לו.","page":3,"id":"g07s05","group":"דלתון"},{"kind":"הגדרה","text":"מרובע שבו יש זוג יחיד של צלעות המקבילות זו לזו.","page":3,"id":"g08s01","group":"טרפז"},{"kind":"הגדרה","text":"הצלעות המקבילות נקראות בסיסים, והצלעות האחרות נקראות שוקיים. המרחק בין שני הבסיסים נקרא גובה.","page":3,"id":"g08s02","group":"טרפז"},{"kind":"נוסחה","text":"שטח טרפז: מחצית מכפלת סכום הבסיסים בגובה.","page":3,"id":"g08s03","group":"טרפז"},{"kind":"משפט","text":"בטרפז שווה שוקיים זוויות הבסיס שוות זו לזו.","page":3,"id":"g08s04","group":"טרפז"},{"kind":"משפט","text":"טרפז שבו זוויות הבסיס שוות זו לזו הוא טרפז שווה שוקיים.","page":3,"id":"g08s05","group":"טרפז"},{"kind":"משפט","text":"בטרפז שווה שוקיים האלכסונים שווים זה לזה.","page":3,"id":"g08s06","group":"טרפז"},{"kind":"משפט","text":"טרפז שבו האלכסונים שווים זה לזה הוא טרפז שווה שוקיים.","page":3,"id":"g08s07","group":"טרפז"},{"kind":"הגדרה","text":"מרובע שבו יש שני זוגות של צלעות המקבילות זו לזו.","page":3,"id":"g09s01","group":"מקבילית"},{"kind":"נוסחה","text":"שטח מקבילית: המכפלה של צלע בגובה אליה.","page":3,"id":"g09s02","group":"מקבילית"},{"kind":"משפט","text":"צלעות נגדיות במקבילית שוות זו לזו.","page":3,"id":"g09s03","group":"מקבילית"},{"kind":"משפט","text":"זוויות נגדיות במקבילית שוות זו לזו.","page":3,"id":"g09s04","group":"מקבילית"},{"kind":"משפט","text":"סכום זוויות סמוכות במקבילית הוא 180°.","page":3,"id":"g09s05","group":"מקבילית"},{"kind":"משפט","text":"האלכסונים במקבילית חוצים זה את זה.","page":3,"id":"g09s06","group":"מקבילית"},{"kind":"משפט","text":"אם הסכום של כל שתי זוויות סמוכות במרובע הוא 180°, אזי המרובע הוא מקבילית.","page":3,"id":"g09s07","group":"מקבילית"},{"kind":"משפט","text":"מרובע שבו האלכסונים חוצים זה את זה הוא מקבילית.","page":3,"id":"g09s08","group":"מקבילית"},{"kind":"משפט","text":"מרובע שבו הצלעות הנגדיות שוות זו לזו הוא מקבילית.","page":3,"id":"g09s09","group":"מקבילית"},{"kind":"משפט","text":"מרובע שבו שתי צלעות נגדיות שוות ומקבילות הוא מקבילית.","page":3,"id":"g09s10","group":"מקבילית"},{"kind":"הגדרה","text":"מרובע בעל כל הזוויות ישרות.","page":3,"id":"g10s01","group":"מלבן"},{"kind":"נוסחה","text":"שטח מלבן: המכפלה של זוג צלעות סמוכות.","page":3,"id":"g10s02","group":"מלבן"},{"kind":"משפט","text":"האלכסונים במלבן שווים זה לזה.","page":3,"id":"g10s03","group":"מלבן"},{"kind":"משפט","text":"מקבילית שבה יש זווית ישרה היא מלבן.","page":4,"id":"g10s04","group":"מלבן"},{"kind":"משפט","text":"מקבילית שבה האלכסונים שווים זה לזה היא מלבן.","page":4,"id":"g10s05","group":"מלבן"},{"kind":"הגדרה","text":"מרובע שבו כל הצלעות שוות.","page":4,"id":"g11s01","group":"מעוין"},{"kind":"נוסחה","text":"שטח מעוין: מחצית מכפלת האלכסונים.","page":4,"id":"g11s02","group":"מעוין"},{"kind":"משפט","text":"האלכסונים במעוין מאונכים זה לזה.","page":4,"id":"g11s03","group":"מעוין"},{"kind":"משפט","text":"האלכסונים במעוין חוצים את הזוויות.","page":4,"id":"g11s04","group":"מעוין"},{"kind":"משפט","text":"מקבילית שבה שתי צלעות סמוכות שוות היא מעוין.","page":4,"id":"g11s05","group":"מעוין"},{"kind":"משפט","text":"מקבילית שבה האלכסונים מאונכים זה לזה היא מעוין.","page":4,"id":"g11s06","group":"מעוין"},{"kind":"משפט","text":"מקבילית שבה אלכסון חוצה את זווית המקבילית היא מעוין.","page":4,"id":"g11s07","group":"מעוין"},{"kind":"הגדרה","text":"מרובע שבו כל הצלעות שוות וכל הזוויות ישרות.","page":4,"id":"g12s01","group":"ריבוע"},{"kind":"משפט","text":"מעוין שבו האלכסונים שווים הוא ריבוע.","page":4,"id":"g12s02","group":"ריבוע"},{"kind":"משפט","text":"מלבן בו הצלעות הסמוכות שוות הוא ריבוע.","page":4,"id":"g12s03","group":"ריבוע"},{"kind":"משפט","text":"קטע אמצעים במשולש מקביל לצלע השלישית ושווה למחציתה.","page":4,"id":"g13s01","group":"קטע אמצעים במשולש ובטרפז"},{"kind":"משפט","text":"קטע היוצא מאמצע צלע של משולש ומקביל לצלע אחרת חוצה את הצלע השלישית.","page":4,"id":"g13s02","group":"קטע אמצעים במשולש ובטרפז"},{"kind":"משפט","text":"קטע המחבר שתי צלעות במשולש, מקביל לצלע השלישית ושווה למחציתה, הוא קטע אמצעים.","page":4,"id":"g13s03","group":"קטע אמצעים במשולש ובטרפז"},{"kind":"משפט","text":"קטע אמצעים בטרפז מקביל לבסיסים ושווה למחצית סכומם.","page":4,"id":"g13s04","group":"קטע אמצעים במשולש ובטרפז"},{"kind":"משפט","text":"קטע היוצא מאמצע שוק של טרפז ומקביל לבסיסיו חוצה גם את השוק האחרת.","page":4,"id":"g13s05","group":"קטע אמצעים במשולש ובטרפז"},{"kind":"משפט","text":"קטע המחבר שתי שוקיים בטרפז, מקביל לבסיסים ושווה למחצית סכומם, הוא קטע אמצעים.","page":4,"id":"g13s06","group":"קטע אמצעים במשולש ובטרפז"},{"kind":"הגדרה","text":"מצולעים דומים הם מצולעים שבהם לכל זווית במצולע אחד יש זווית מתאימה ששווה לה במצולע האחר כך שהסדר בין הזוויות השוות נשמר, והיחס בין כל שתי צלעות במצולע אחד שווה ליחס שבין שתי הצלעות המתאימות במצולע האחר.","page":4,"id":"g14s01","group":"מרובעים ומצולעים"},{"kind":"נוסחה","text":"שטח מרובעים שאלכסוניהם מאונכים זה לזה: מחצית המכפלה של האלכסונים.","page":4,"id":"g14s02","group":"מרובעים ומצולעים"},{"kind":"משפט","text":"סכום זוויות במרובע הוא 360°.","page":4,"id":"g14s03","group":"מרובעים ומצולעים"},{"kind":"משפט","text":"סכום זוויות במצולע בעל n צלעות הוא 180°(n − 2).","page":4,"id":"g14s04","group":"מרובעים ומצולעים"}]</script>
+<script type="application/json" id="availabilityConfig">{"apiKey":"AIzaSyD-jMws03R3GVRrCLZqZypJm8cZxaSRPRc","authDomain":"geometry-workshop-2026.firebaseapp.com","projectId":"geometry-workshop-2026","storageBucket":"geometry-workshop-2026.firebasestorage.app","messagingSenderId":"11296561382","appId":"1:11296561382:web:be90c2d379bf504ca14327"}</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), all=(q)=>Array.from(document.querySelectorAll(q));
+const bank=JSON.parse($('bankData').textContent), sampleId='g13s01';
+const bankIds=new Set(bank.map(t=>t.id));
+let availabilityFallback=new Map(Object.entries({"g01s01": "taken", "g01s02": "taken", "g01s03": "submitted", "g02s01": "submitted", "g02s03": "submitted", "g02s05": "submitted", "g02s07": "submitted", "g02s08": "submitted", "g03s03": "taken", "g03s04": "taken", "g03s05": "submitted", "g03s06": "submitted", "g03s08": "submitted", "g04s01": "submitted", "g04s05": "taken", "g05s04": "submitted", "g05s06": "taken", "g09s08": "submitted", "g13s01": "taken"}));
+let fallbackDate='24.12.2026, 12:36';
+function hasAvailability(){return availabilityState==='live'||availabilityFallback!==null}
+// Dedicated, read-only availability observer. No document writes or changes to the original site's app.
+const availabilityConfig=JSON.parse($('availabilityConfig').textContent);
+let availabilityState='idle',availabilityMap=new Map(),availabilityGeneration=0,availabilityUnsubscribe=null,availabilityTimer=null,availabilityApp=null,availabilityAuth=null,availabilityDb=null;
+const statusLabels={free:'פנוי',taken:'תפוס',submitted:'הוגש',unknown:'זמינות לא ידועה'};
+
+const providers=[
+ {id:'chatgpt',name:'ChatGPT',mark:'✳',color:'#68d7b0',url:'https://chatgpt.com/',desc:'שיחה, יצירת קוד או קובץ HTML.'},
+ {id:'gemini',name:'Gemini',mark:'✦',color:'#9bb6ff',url:'https://gemini.google.com/',desc:'בקשה להמחשה, לקוד או לתצוגה.'},
+ {id:'claude',name:'Claude',mark:'✺',color:'#e4a580',url:'https://claude.ai/',desc:'יצירת המחשה או HTML בשיחה.'},
+ {id:'copilot',name:'Copilot',mark:'◈',color:'#8dcbe3',url:'https://copilot.microsoft.com/',desc:'בקשה לקוד HTML עצמאי.'},
+ {id:'meta',name:'Meta AI',mark:'◉',color:'#83a6ff',url:'https://www.meta.ai/',desc:'זמינות יצירת הקוד תלויה בחשבון.'}
+];
+const example={id:'sample',name:'דוגמה מוכנה'};
+let step=0, selected=null, manualPrompt=false, importId=null, toastTimer;
+const fieldIds=['grade','start','change','stay','discover','style'];
+const demoValues={grade:'תלמידי כיתה ט׳',start:'משולש ABC עם סימון נקודות D ו־E כאמצעי הצלעות AB ו־AC. הציגו את קטע האמצעים בצבע זהב ואת BC בצבע תכלת.',change:'סרגל אחד ישנה בצורה רציפה את צורת המשולש ואת אורך BC. נקודות D ו־E יחושבו מחדש בכל תנועה.',stay:'D ו־E נשארות אמצעי צלעות. מקבילות DE ו־BC והיחס DE/BC=1/2 נשמרים תמיד. אין לאפשר משולש מנוון.',discover:'מה אתם מבחינים באורכי DE ו־BC ובכיווניהם בכל מצב? הציגו אורך עדכני של שני הקטעים ואת היחס ביניהם. רק לאחר לחיצה חשפו את המשפט.',style:'שרטוט גדול ובהיר, צבעים קבועים ומובחנים, ממשק בעברית, ללא עומס. התאמה למחשב ולנייד.'};
+function toast(s){$('toast').textContent=s;$('toast').classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').classList.remove('show'),3500)}
+function openCurtain(){if($('curtain').classList.contains('open'))return;$('curtain').classList.add('open');$('curtain').setAttribute('aria-hidden','true');$('curtain').tabIndex=-1;setTimeout(()=>drawDemo(),80)}
+function showCurtain(){$('curtain').classList.remove('open');$('curtain').removeAttribute('aria-hidden');$('curtain').tabIndex=0;window.scrollTo({top:0})}
+$('curtain').addEventListener('click',openCurtain);$('curtain').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openCurtain()}});$('closeCurtain').onclick=showCurtain;
+function go(n){
+ if(n===3)n=4;
+ if(n===2&&!selected){n=1;toast('בחרו משפט כדי להמשיך.')}
+ step=n;all('.scene').forEach(el=>el.classList.toggle('active',el.id==='scene'+n));
+ all('.step').forEach(el=>{const target=+el.dataset.step;el.classList.toggle('active',target===n);el.classList.toggle('done',target<n);if(target===n)el.setAttribute('aria-current','step');else el.removeAttribute('aria-current')});
+ window.scrollTo({top:0,behavior:'instant'});if(n===0)requestAnimationFrame(drawDemo);if(n===1&&availabilityState==='idle')connectAvailability();if(n===2&&!manualPrompt)updatePrompt();
+ if(n===4){$('theaterTheorem').textContent=selected?.text||'';$('copyPrompt2').disabled=!$('prompt').value.trim();$('instructionPreview').value=$('prompt').value;syncStage();renderPodiums()}
+ renderComparison()
+}
+all('[data-step]').forEach(b=>b.onclick=()=>go(+b.dataset.step));all('[data-next]').forEach(b=>b.onclick=()=>go(+b.dataset.next));
+function drawDemo(){
+ const c=$('triangleCanvas'),r=c.getBoundingClientRect();if(r.width<1||r.height<1)return;const d=Math.min(devicePixelRatio||1,2),w=r.width,h=r.height;c.width=w*d;c.height=h*d;const ctx=c.getContext('2d');ctx.scale(d,d);ctx.clearRect(0,0,w,h);const s=+$('demoSlider').value/100;
+ const BC=6+8*s,Ax=-2+5*s,Ay=5+3*Math.sin(s*Math.PI),B=[-BC/2,0],C=[BC/2,0],A=[Ax,Ay],D=[(A[0]+B[0])/2,Ay/2],E=[(A[0]+C[0])/2,Ay/2];
+ const scale=Math.min((w-56)/Math.max(BC,Math.abs(Ax)*2+2),(h-59)/Ay),offset=[w/2,h-30];
+ const pt=p=>[offset[0]+p[0]*scale,offset[1]-p[1]*scale];const pA=pt(A),pB=pt(B),pC=pt(C),pD=pt(D),pE=pt(E);
+ ctx.strokeStyle='#8cacc51c';ctx.lineWidth=1;for(let x=offset[0]%25;x<w;x+=25){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,h);ctx.stroke()}for(let y=offset[1]%25;y<h;y+=25){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(w,y);ctx.stroke()}
+ function line(a,b,col,width=3){ctx.beginPath();ctx.moveTo(...a);ctx.lineTo(...b);ctx.lineWidth=width;ctx.strokeStyle=col;ctx.lineCap='round';ctx.stroke()}
+ ctx.beginPath();ctx.moveTo(...pA);ctx.lineTo(...pB);ctx.lineTo(...pC);ctx.closePath();ctx.fillStyle='#6178bd2b';ctx.fill();line(pA,pB,'#c7ddff');line(pA,pC,'#c7ddff');line(pB,pC,'#6ed6ef',4);line(pD,pE,'#ffd17c',5);
+ function dot(p,label,color,dx,dy){ctx.beginPath();ctx.arc(...p,5,0,Math.PI*2);ctx.fillStyle=color;ctx.fill();ctx.font='bold 17px Arial';ctx.fillStyle='#fff6e6';ctx.textAlign='center';ctx.fillText(label,p[0]+dx,p[1]+dy)}
+ dot(pA,'A','#f8e2b1',0,-13);dot(pB,'B','#6ed6ef',-12,18);dot(pC,'C','#6ed6ef',12,18);dot(pD,'D','#ffd17c',-15,-7);dot(pE,'E','#ffd17c',15,-7);
+ ctx.font='bold 14px Arial';ctx.textAlign='center';ctx.fillStyle='#ffd17c';ctx.fillText((BC/2).toFixed(1), (pD[0]+pE[0])/2,pD[1]-11);ctx.fillStyle='#8de5f7';ctx.fillText(BC.toFixed(1),(pB[0]+pC[0])/2,pB[1]+20);
+ $('bcLen').textContent=BC.toFixed(1);$('deLen').textContent=(BC/2).toFixed(1);$('ratio').textContent='0.50';$('sliderValue').textContent=Math.round(s*100)+'%';
+}
+$('demoSlider').oninput=drawDemo;$('demoReset').onclick=()=>{$('demoSlider').value=48;drawDemo();$('revealText').classList.add('hidden');$('revealBtn').textContent='חשיפת התובנה'};
+$('revealBtn').onclick=()=>{const hidden=$('revealText').classList.toggle('hidden');$('revealBtn').textContent=hidden?'חשיפת התובנה':'הסתרת התובנה'};window.addEventListener('resize',()=>{if(step===0)drawDemo()});
+const groups=[...new Set(bank.map(t=>t.group))];$('group').append(new Option('כל הנושאים',''));groups.forEach(g=>$('group').append(new Option(g,g)));
+function statusOf(id){return availabilityState==='live'?(availabilityMap.get(id)||'free'):availabilityFallback?(availabilityFallback.get(id)||'free'):'unknown'}
+function makeStatusPill(status){
+ const pill=document.createElement('span');pill.className='avail-pill '+status;
+ const dot=document.createElement('span');dot.className='dot';dot.setAttribute('aria-hidden','true');
+ const label=document.createElement('span');label.textContent=statusLabels[status]+(availabilityState!=='live'&&status!=='unknown'?' · צילום מצב':'');pill.append(dot,label);return pill;
+}
+function updateSelectionAvailability(){
+ const box=$('selectedAvailability'),hint=$('selectedHint');box.replaceChildren();box.hidden=!selected;
+ if(!selected){hint.textContent='בחרו סעיף כדי לראות את מצבו. שריון והגשה מתבצעים רק באתר הרשמי.';return}
+ const status=statusOf(selected.id);box.append(makeStatusPill(status));
+ if(availabilityState!=='live'&&availabilityFallback){hint.textContent='זהו צילום מצב מהאתר הרשמי מ־'+fallbackDate+'. יש לבדוק את הזמינות העדכנית ולשריין באתר הרשמי.';return}
+ hint.textContent=status==='free'?'הסעיף פנוי לפי העדכון האחרון. כדי לשמור אותו עבור המטלה, יש לשריין אותו באתר הרשמי.':status==='taken'?'הסעיף כבר שוריין. לתרגול אפשר להמשיך; למטלה יש לבדוק באתר הרשמי אם הוא משויך אליכם.':status==='submitted'?'כבר הוגשה המחשה לסעיף. לתרגול אפשר להמשיך; למטלה יש לבדוק באתר הרשמי.':'לא ניתן לאשר את הזמינות כרגע. בדקו באתר הרשמי לפני שריון; אפשר להמשיך לתרגול.';
+}
+function renderBank(){
+ const q=$('search').value.trim().toLowerCase(),g=$('group').value,filter=$('statusFilter').value||'all';
+ const base=bank.filter(x=>(!g||x.group===g)&&(!$('onlyTheorems').checked||x.kind==='משפט')&&(!q||(x.text+' '+x.group+' '+x.kind).toLowerCase().includes(q)));
+ const matches=base.filter(x=>filter==='all'||statusOf(x.id)===filter);
+ for(const [status,id] of [['free','freeTotal'],['taken','takenTotal'],['submitted','submittedTotal']])
+  $(id).textContent=hasAvailability()?String(base.filter(x=>statusOf(x.id)===status).length):'—';
+ $('resultCount').textContent=matches.length+' סעיפים';const container=$('bankList'),oldScroll=container.scrollTop;container.replaceChildren();
+ for(const t of matches){
+  const b=document.createElement('button');b.type='button';b.className='theorem'+(selected?.id===t.id?' selected':'');
+  const row=document.createElement('span');row.className='meta-row';
+  const meta=document.createElement('span');meta.className='meta';meta.textContent=t.group+' · '+t.kind;
+  row.append(meta,makeStatusPill(statusOf(t.id)));const txt=document.createElement('span');txt.textContent=t.text;b.append(row,txt);b.onclick=()=>choose(t.id);container.append(b)
+ }
+ if(!matches.length){const p=document.createElement('p');p.className='subtle';p.textContent='לא נמצאו סעיפים מתאימים לסינון.';container.append(p)}
+ container.scrollTop=oldScroll;updateSelectionAvailability();
+}
+function mapAvailability(docs){
+ // Match the official collection's exact lock and submission ID conventions.
+ // Read only ID and filename flag. No names, user IDs or submission contents are stored.
+ const out=new Map();
+ for(const doc of docs){
+  const id=doc.id;
+  let theoremId=null;
+  if(id.startsWith('geom26lock__'))theoremId=id.slice('geom26lock__'.length);
+  else if(id.startsWith('geom26__'))theoremId=id.slice('geom26__'.length).split('__')[0];
+  if(!theoremId||!bankIds.has(theoremId))continue;
+  const submitted=!!doc.data()?.filename;
+  if(submitted||out.get(theoremId)==='submitted')out.set(theoremId,'submitted');
+  else out.set(theoremId,'taken');
+ }
+ return out;
+}
+function setAvailabilityState(state,message,hint){
+ availabilityState=state;
+ $('availabilityConnection').dataset.state=state;
+ $('availabilityMessage').textContent=message;
+ $('availabilityHint').textContent=state==='live'?(hint||'קריאה בלבד; שריון והגשה מתבצעים באתר הרשמי.'):'צילום מצב בלבד: '+fallbackDate+'. לא עדכון חי. בדקו באתר הרשמי לפני הבחירה.';
+ $('statusFilter').disabled=!hasAvailability();
+ if(!hasAvailability())$('statusFilter').value='all';
+ $('liveRetry').disabled=state==='loading';
+ renderBank();
+}
+function stopAvailability(){
+ if(availabilityUnsubscribe){availabilityUnsubscribe();availabilityUnsubscribe=null}
+ clearTimeout(availabilityTimer);
+}
+async function connectAvailability(){
+ const generation=++availabilityGeneration;stopAvailability();availabilityMap=new Map();
+ setAvailabilityState('loading','מנסה להתחבר · צילום מצב','');
+ const isCurrent=()=>generation===availabilityGeneration;
+ availabilityTimer=setTimeout(()=>{
+  if(isCurrent()&&availabilityState!=='live')setAvailabilityState('offline','אין סנכרון חי · צילום מצב','');
+ },15000);
+ const fail=err=>{
+  if(!isCurrent())return;
+  stopAvailability();availabilityMap=new Map();
+  setAvailabilityState('error',location.protocol==='https:'?'אין סנכרון חי · צילום מצב':'קובץ מקומי · צילום מצב','');
+  console.warn('Availability read unavailable:',err?.code||err?.message||'unknown');
+ };
+ try{
+  const base='https://www.gstatic.com/firebasejs/10.14.1/';
+  const [appmod,amod,fmod]=await Promise.all([import(base+'firebase-app.js'),import(base+'firebase-auth.js'),import(base+'firebase-firestore.js')]);
+  if(!isCurrent())return;
+  if(!availabilityApp){
+   const appName='hamchashaAvailabilityV3';
+   availabilityApp=appmod.getApps().find(a=>a.name===appName)||appmod.initializeApp(availabilityConfig,appName);
+   availabilityAuth=amod.getAuth(availabilityApp);
+   availabilityDb=fmod.getFirestore(availabilityApp);
+  }
+  await availabilityAuth.authStateReady();
+  if(!isCurrent())return;
+  if(!availabilityAuth.currentUser)await amod.signInAnonymously(availabilityAuth);if(!isCurrent())return;
+  let authAttempted=true;
+  const listen=()=>{
+   if(!isCurrent())return;
+   // The only Firestore operation in the new application is onSnapshot, a read listener.
+   availabilityUnsubscribe=fmod.onSnapshot(fmod.collection(availabilityDb,'geometry_submissions_v1'),{includeMetadataChanges:true},snapshot=>{
+    if(!isCurrent())return;
+    if(snapshot.metadata.fromCache){
+     availabilityMap=new Map();
+     setAvailabilityState('offline','ממתינים לסנכרון · צילום מצב','');
+     return;
+    }
+    clearTimeout(availabilityTimer);
+    availabilityMap=mapAvailability(snapshot.docs);availabilityFallback=new Map(availabilityMap);fallbackDate=new Date().toLocaleString('he-IL',{dateStyle:'short',timeStyle:'short',timeZone:'Asia/Jerusalem'});
+    const time=new Date().toLocaleTimeString('he-IL',{hour:'2-digit',minute:'2-digit'});
+    setAvailabilityState('live','מחובר בזמן אמת · '+time,'המצב מעודכן מהמאגר. שריון והגשה מתבצעים רק באתר הרשמי.');
+   },async err=>{
+    if(!isCurrent())return;
+    // If public reads require authentication, follow the official site's anonymous-auth flow,
+    // under a separate app name; no change to its session, reservations or submissions.
+    if(!authAttempted&&['permission-denied','unauthenticated'].includes(err?.code)){
+     authAttempted=true;
+     if(availabilityUnsubscribe){availabilityUnsubscribe();availabilityUnsubscribe=null}
+     setAvailabilityState('loading','מתחבר לקריאה מאובטחת…','מאמת הרשאת קריאה בלבד.');
+     try{
+      if(!availabilityAuth.currentUser)await amod.signInAnonymously(availabilityAuth);
+      if(isCurrent())listen();
+     }catch(e){fail(e)}
+    }else fail(err);
+   });
+  };
+  listen();
+ }catch(err){fail(err)}
+}
+$('liveRetry').onclick=connectAvailability;
+$('statusFilter').onchange=renderBank;
+window.addEventListener('offline',()=>{if(availabilityState==='idle')return;availabilityMap=new Map();setAvailabilityState('offline','אין חיבור לאינטרנט','הזמינות אינה ידועה כרגע. נחזור להתעדכן עם חזרת החיבור.')});
+window.addEventListener('online',()=>{if(availabilityState!=='idle')connectAvailability()});
+function choose(id,fill=false){const t=bank.find(t=>t.id===id);if(!t)return;if(selected?.id!==id){selected=t;$('confirmed').checked=false;manualPrompt=false;fieldIds.forEach(k=>$(k).value='');$('prompt').value=''}$('selectedText').textContent=t.text;$('selectedText').classList.remove('empty');$('selectedMeta').textContent=t.group+' · '+t.kind;$('nextPlan').disabled=false;$('planStatement').textContent=t.text;$('fillDemo').disabled=t.id!==sampleId;if(fill)fillExample();else if(!manualPrompt)updatePrompt();renderBank();saveProgress()}
+$('search').oninput=renderBank;$('group').onchange=renderBank;$('onlyTheorems').onchange=renderBank;
+$('chooseDemo').onclick=()=>{choose(sampleId,true);toast('דוגמת התרגול נבחרה; לא שוריין סעיף במאגר.')};$('useDemo').onclick=()=>{choose(sampleId,true);go(1)};$('nextPlan').onclick=()=>go(2);
+function buildPrompt(){if(!selected)return '';const val=(k,alt)=>$(k).value.trim()||alt;return 'שלום! אני מורה למתמטיקה. צור עבורי המחשה אינטראקטיבית בעברית, המבוססת על המשפט/הסעיף הבא:\n\n'+selected.text+'\n\nקהל יעד: '+val('grade','תלמידי חטיבת ביניים')+'\nמצב פתיחה: '+val('start','שרטוט ברור של הנתונים המתמטיים')+'\nמה המשתמש משנה: '+val('change','לפחות סרגל הזזה אחד המשנה פרמטר מתמטי רציף')+'\nמה נשאר נכון: '+val('stay','הנתונים והקשרים המתמטיים של המשפט יישמרו בכל מצב תקין')+'\nמטרת החקר: '+val('discover','התלמיד יבחין בקשר המתמטי ויסיק את המשפט; תן שאלה לפני חשיפת המסקנה')+'\nעיצוב: '+val('style','שרטוט גדול, צבעים ברורים, מעט מלל והתאמה למסכים שונים')+'\n\nדרישות לתוצר:\n• לפחות סרגל הזזה אחד פעיל, עם שינוי מיידי של השרטוט והערכים הרלוונטיים.\n• שמירה על דיוק מתמטי בכל מצבי הסרגל והימנעות מצורות מנוונות.\n• ממשק פשוט בעברית, RTL, סימונים מתמטיים ברורים וכפתור איפוס.\n• קובץ HTML יחיד ועצמאי להורדה, עם CSS ו־JavaScript פנימיים, ללא ספריות חיצוניות, בלי חשבון או אינטרנט. אם אין אפשרות לצרף קובץ, הסבר לי כיצד להוריד או לשמור את ההמחשה כקובץ HTML שאוכל להגיש למטלה.\n• לפני מסירה בדוק שהפעילות פועלת, שהסרגל משפיע על ההמחשה ושהמסקנה אכן נובעת מן הנתונים.\nחשוב: איני יודע/ת לתכנת, לכן תן תוצר מוכן להפעלה.'}
+function updatePrompt(){if(!manualPrompt)$('prompt').value=buildPrompt();saveProgress()}
+function fillExample(){if(selected?.id!==sampleId)return;for(const k of fieldIds)$(k).value=demoValues[k];manualPrompt=false;updatePrompt();toast('התכנון לדוגמה הוטען. אפשר לערוך אותו.')}
+$('fillDemo').onclick=fillExample;$('regenerate').onclick=()=>{manualPrompt=false;updatePrompt();toast('הפרומפט עודכן מהתכנון.')};
+for(const k of fieldIds)$(k).oninput=()=>{if(manualPrompt){toast('הפרומפט נערך ידנית. לחצו על רענון כדי לעדכן אותו מהתכנון.');saveProgress()}else updatePrompt()};
+$('prompt').oninput=()=>{manualPrompt=true;saveProgress()};
+$('play').onclick=()=>{if(!$('prompt').value.trim()){toast('כתבו פרומפט לפני היצירה.');return}go(3)};
+function copy(txt){
+ if(!txt)return;
+ // Try copying synchronously within the click before the external tab acquires focus.
+ const field=document.createElement('textarea'),previous=document.activeElement;field.value=txt;field.style.cssText='position:fixed;inset:0 auto auto 0;opacity:0;pointer-events:none';document.body.append(field);field.select();
+ let ok=false;try{ok=document.execCommand('copy')}catch{}field.remove();previous?.focus();
+ if(ok){toast('הטקסט הועתק.');return}
+ if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(txt).then(()=>toast('הטקסט הועתק.')).catch(()=>fallbackCopy(txt));else fallbackCopy(txt);
+}
+function fallbackCopy(txt){const old=document.activeElement,t=document.createElement('textarea');t.value=txt;t.style.cssText='position:fixed;top:0;left:0;opacity:0;pointer-events:none';document.body.appendChild(t);t.select();let ok=false;try{ok=document.execCommand('copy')}catch{}t.remove();old?.focus();if(ok)toast('הטקסט הועתק.');else{if(step===4){$('instructionPreview').hidden=false;$('instructionPreview').value=txt;$('instructionPreview').focus();$('instructionPreview').select();toast('העתיקו ידנית את הטקסט המסומן.')}else{go(2);$('prompt').focus();$('prompt').select();toast('העתיקו ידנית את ההוראה המסומנת.')}}}
+$('copyPrompt').onclick=()=>copy($('prompt').value);$('copyPrompt2').onclick=()=>{if($('prompt').value.trim())copy($('prompt').value);else toast('בנו הוראה תחילה.')};
+const names=Object.fromEntries(providers.map(p=>[p.id,p.name]));
+const podiums=new Map();
+let comparisonMode=false,comparisonFiles=[],comparisonIndex=0,shownArtifact=null,comparisonReadGeneration=0;
+function setStatus(s,err=false){$('importStatus').textContent=s;$('importStatus').classList.toggle('error',err)}
+function syncStage(){$('returnTitle').textContent=importId?'יצירה עם '+names[importId]:'מהרעיון לתוצר';$('launchSelected').hidden=!importId}
+function renderPodiums(){for(const [id,stage] of podiums){stage.classList.toggle('active',id===importId);stage.setAttribute('aria-pressed',String(id===importId))}}
+function openProvider(p){
+ const request=$('prompt').value.trim();
+ if(!request){toast('בחרו משפט ותכננו בקשה תחילה.');go(2);return}
+ importId=p.id;syncStage();renderPodiums();copy(request);
+ window.open(p.url,'_blank','noopener,noreferrer');
+}
+for(const p of providers){
+ const stage=document.createElement('button');stage.type='button';stage.className='podium';stage.setAttribute('aria-label','פתיחת '+p.name);stage.title='העתקת הבקשה ופתיחת '+p.name;
+ const mark=document.createElement('span');mark.className='podium-icon';mark.textContent=p.mark;mark.style.color=p.color;mark.setAttribute('aria-hidden','true');
+ const name=document.createElement('span');name.className='podium-name';name.textContent=p.name;
+ const base=document.createElement('span');base.className='podium-base';base.setAttribute('aria-hidden','true');
+ stage.append(mark,name,base);stage.onclick=()=>openProvider(p);$('providers').append(stage);podiums.set(p.id,stage);
+}
+$('launchSelected').onclick=()=>{const p=providers.find(p=>p.id===importId);if(p)openProvider(p)};
+function toggleComparison(value){
+ comparisonMode=value;setStatus('');renderComparison();
+}
+$('toggleComparison').onclick=()=>toggleComparison(!comparisonMode);
+$('closeComparison').onclick=()=>toggleComparison(false);
+$('fileInput').onchange=async e=>{
+ const chosen=[...e.target.files];if(!chosen.length)return;e.target.value='';
+ const generation=++comparisonReadGeneration;setStatus('קורא את הקבצים…');const out=[],errors=[];
+ for(const f of chosen.slice(0,12)){
+  if(f.size>5_000_000){errors.push(f.name+': גדול מ־5MB');continue}
+  try{const code=(await f.text()).trim();if(!/<(?:!doctype\s+html|html|body|head|main|div|canvas|section)[\s>]/i.test(code))throw Error('לא קובץ HTML');out.push({name:f.name,code})}
+  catch(err){errors.push(f.name+': '+err.message)}
+ }
+ if(generation!==comparisonReadGeneration)return;
+ if(chosen.length>12)errors.push('ניתן להציג עד 12 קבצים בכל פעם.');
+ if(out.length){comparisonFiles=out;comparisonIndex=0;renderComparison();setStatus(errors.length?out.length+' קבצים נקראו. '+errors.join(' · '):'')}
+ else setStatus(errors.join(' · ')||'לא נמצאו קובצי HTML תקינים.',true);
+};
+function restrict(code){const meta='<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; script-src \'unsafe-inline\' \'unsafe-eval\' blob:; style-src \'unsafe-inline\'; img-src data: blob:; font-src data:; media-src data: blob:; connect-src \'none\'; form-action \'none\'; base-uri \'none\'">';if(/<head[^>]*>/i.test(code))return code.replace(/<head[^>]*>/i,m=>m+meta);if(/<html[^>]*>/i.test(code))return code.replace(/<html[^>]*>/i,m=>m+'<head>'+meta+'</head>');return meta+code}
+function renderComparison(){
+ $('mainScreen').hidden=comparisonMode;$('comparisonScreen').hidden=!comparisonMode;
+ $('toggleComparison').textContent=comparisonMode?'חזרה ליצירה':'השוואת תוצרים';
+ const items=$('comparisonTabs'),f=$('frame0');
+ const a=step===4&&comparisonMode?comparisonFiles[comparisonIndex]:null;
+ items.hidden=!comparisonMode||!comparisonFiles.length;
+ items.replaceChildren();
+ if(comparisonMode){const counts=new Map();for(const item of comparisonFiles)counts.set(item.name,(counts.get(item.name)||0)+1);
+ for(let i=0;i<comparisonFiles.length;i++){
+  const item=comparisonFiles[i],b=document.createElement('button');b.type='button';b.textContent=counts.get(item.name)>1?(i+1)+'. '+item.name:item.name;b.title=item.name;b.className=i===comparisonIndex?'active':'';b.setAttribute('aria-pressed',String(i===comparisonIndex));b.onclick=()=>{comparisonIndex=i;renderComparison()};items.append(b)
+ }}
+ f.hidden=!a;$('comparisonHint').hidden=!a;
+ if(shownArtifact!==a){shownArtifact=a;f.removeAttribute('srcdoc');if(a){f.setAttribute('sandbox','allow-scripts');f.srcdoc=restrict(a.code)}}
+}
+function saveProgress(){try{localStorage.setItem('hamchasha-workshop-v1',JSON.stringify({selected:selected?.id||null,fields:Object.fromEntries(fieldIds.map(k=>[k,$(k).value])),prompt:$('prompt').value,manualPrompt}))}catch{}}
+function loadProgress(){try{const st=JSON.parse(localStorage.getItem('hamchasha-workshop-v1')||'null');if(!st?.selected||!bank.some(t=>t.id===st.selected))return;choose(st.selected);for(const k of fieldIds)$(k).value=st.fields?.[k]||'';manualPrompt=!!st.manualPrompt;$('prompt').value=st.prompt||buildPrompt();saveProgress()}catch{}}
+renderBank();loadProgress();syncStage();renderPodiums();renderComparison();requestAnimationFrame(drawDemo);
+</script>
+</body></html>
