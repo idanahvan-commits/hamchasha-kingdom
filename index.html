@@ -2,7 +2,7 @@
 <html dir="rtl" lang="he">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>ממלכת ההמחשה V6 | מהמשפט אל החוויה</title>
+<title>ממלכת ההמחשה V7 | מהמשפט אל החוויה</title>
 <style>
 :root{--ink:#f7eee0;--muted:#c4b9ad;--gold:#edcd88;--gold2:#a37639;--bg:#130e1c;--panel:#201b2c;--line:#7d6038a0;--red:#7d1425;--green:#8fdfba;--shadow:0 24px 65px #0007;font-family:Arial,"Noto Sans Hebrew",sans-serif;color-scheme:dark}
 *{box-sizing:border-box}
@@ -200,7 +200,7 @@ body{background:radial-gradient(ellipse at 50% 5%,#50402b 0%,#221b29 37%,#0d1121
  .single-placeholder{padding:17px 12px;min-height:290px}.screen-welcome,.return-screen{gap:10px}.single-placeholder h3{font-size:23px}.single-placeholder p{font-size:14px}.film-projector{width:54px;height:54px;font-size:32px}.upload-product{font-size:15px;padding:11px 17px}.text-action{font-size:13px}.link-area label{font-size:12px}.link-row .btn{font-size:13px;padding:9px 12px}.screen-top{padding:7px;gap:5px}.screen-top strong{font-size:14px}.screen-top .btn{font-size:12px;padding:7px 9px}.cinema-proscenium iframe{height:55dvh;min-height:310px}.theater-footer{margin-top:14px;gap:6px}.theater-footer .btn{font-size:12px;padding:8px 10px}
 }
 
-/* V6: the default flow ends at the official assignment; comparison is optional. */
+/* V7: the default flow ends at the official assignment; comparison is optional. */
 .primary-screen{min-height:clamp(300px,39vh,450px);padding:24px 14px}
 .primary-screen .screen-welcome{max-width:900px;width:100%;gap:18px}
 .creation-steps{display:flex;align-items:center;justify-content:center;width:100%;gap:clamp(10px,2.75vw,35px);padding:5px 0}
@@ -208,18 +208,30 @@ body{background:radial-gradient(ellipse at 50% 5%,#50402b 0%,#221b29 37%,#0d1121
 .creation-step .creation-icon{display:grid;place-items:center;border-radius:50%;background:radial-gradient(ellipse at 40% 15%,#c2944b41,#4b435529);border:1px solid #dbb57599;box-shadow:0 5px 14px #080b1b80;width:56px;height:56px;color:#ffe2a2;font-size:29px;margin-bottom:3px}
 .creation-step strong{font-size:clamp(15px,1.9vw,20px);color:#f4e5c3;line-height:1.25}
 .creation-step small{font-size:13px;color:#bfb9be;line-height:1.3}
-.creation-arrow{font-size:35px;font-weight:bold;color:#c6985e;flex:none}
+.creation-arrow{display:block;width:16px;height:16px;border-left:5px solid #c6985e;border-bottom:5px solid #c6985e;transform:rotate(45deg);flex:none;box-sizing:border-box;margin:0 5px}
 .assignment-button{font-size:17px;min-height:50px;padding:12px 27px;border-radius:28px;box-shadow:0 6px 22px #d5ad6430}
 .optional-compare{color:#d3be9d;font-size:12px;transition:color .15s}
 .optional-compare:hover{color:#ffdd9a}
 .comparison-heading{background:linear-gradient(90deg,#2e263b,#4c3548);display:flex;justify-content:space-between;gap:10px;align-items:center;padding:13px 18px}
 .comparison-heading h3{color:#ffe5b2;margin-bottom:5px;font-size:22px}.comparison-heading p{font-size:13px;color:#d8cdbb}
-.choose-comparison{display:flex;justify-content:center;padding:20px 12px 12px}.compare-screen .stage-status{margin:5px 10px 10px}
+.choose-comparison{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:9px;padding:16px 12px 10px}.compare-screen .stage-status{margin:5px 10px 10px}.compare-screen .stage-status:empty{display:none}
+.comparison-count{color:#dbc69f;font-size:13px}.comparison-view{display:flex;justify-content:center;gap:2px;padding:3px;border:1px solid #a9804c77;border-radius:10px;background:#211b2d}
+.comparison-view button{border:0;border-radius:7px;background:transparent;color:#e0cda9;font-size:13px;font-weight:bold;padding:8px 12px;cursor:pointer}
+.comparison-view button[aria-pressed="true"]{background:#eac47c;color:#251a21}
+.comparison-frames{display:grid;grid-template-columns:minmax(0,1fr);gap:9px;padding:8px;background:#191625}
+.comparison-frames.dual{grid-template-columns:repeat(2,minmax(0,1fr))}
+.comparison-panel{min-width:0;overflow:hidden;border:1px solid #c49a6277;border-radius:8px;background:#261e30}
+.comparison-panel-head{display:flex;justify-content:space-between;align-items:center;padding:8px;gap:8px;background:#33283e}
+.comparison-panel-head select{min-width:0;width:100%;color:#f6e4be;background:#1c1726;border:1px solid #9d7f5077;border-radius:7px;padding:8px;font-size:14px}
+.comparison-panel iframe{height:clamp(380px,58dvh,650px);min-height:320px}
+.comparison-frames.dual .comparison-panel iframe{height:clamp(370px,57dvh,650px)}
+@media(max-width:700px){.comparison-frames.dual{grid-template-columns:1fr}.comparison-panel iframe,.comparison-frames.dual .comparison-panel iframe{height:55dvh;min-height:310px}}
+
 .comparison-tabs{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:12px;background:#201a2c;border-top:1px solid #a9804c55}
 .comparison-tabs button{background:#493a4b;color:#ffe7bd;border:1px solid #c39d6866;padding:10px 15px;border-radius:9px;font-size:14px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .comparison-tabs button.active{background:#f0c77c;color:#261a23;border-color:#ffe5aa}
 .comparison-hint{padding:10px 12px;font-size:13px;color:#d6c8b1;background:#271e2e;text-align:center}
-@media(max-width:520px){.primary-screen{min-height:270px;padding:22px 9px}.primary-screen .screen-welcome{gap:15px}.creation-steps{gap:6px}.creation-step .creation-icon{width:40px;height:40px;font-size:23px}.creation-step strong{font-size:12.5px}.creation-step small{font-size:10.5px}.creation-arrow{font-size:22px}.assignment-button{font-size:15px;min-height:43px;padding:10px 19px}.comparison-heading{padding:12px 10px;align-items:flex-start}.comparison-heading h3{font-size:19px}.comparison-heading p{font-size:12px}.comparison-heading .btn{white-space:nowrap}.comparison-tabs{padding:9px;gap:5px}.comparison-tabs button{font-size:12px;padding:8px 10px}}
+@media(max-width:520px){.primary-screen{min-height:270px;padding:22px 9px}.primary-screen .screen-welcome{gap:15px}.creation-steps{gap:6px}.creation-step .creation-icon{width:40px;height:40px;font-size:23px}.creation-step strong{font-size:12.5px}.creation-step small{font-size:10.5px}.creation-arrow{width:11px;height:11px;border-width:3px;margin:0 3px}.assignment-button{font-size:15px;min-height:43px;padding:10px 19px}.comparison-heading{padding:12px 10px;align-items:flex-start}.comparison-heading h3{font-size:19px}.comparison-heading p{font-size:12px}.comparison-heading .btn{white-space:nowrap}.comparison-tabs{padding:9px;gap:5px}.comparison-tabs button{font-size:12px;padding:8px 10px}}
 </style>
 </head>
 <body>
@@ -234,7 +246,7 @@ body{background:radial-gradient(ellipse at 50% 5%,#50402b 0%,#221b29 37%,#0d1121
   <div class="curtain-hint">סדנת יצירה למורי מתמטיקה · 4–5 יחידות</div>
  </div>
 </div>
-<header><div class="bsd">בס״ד</div><div class="brand"><span class="crest">♛</span> ממלכת ההמחשה <small style="font-size:11px;color:#c4a76c">V6</small></div><button class="btn quiet tiny" id="closeCurtain" aria-label="חזרה למסך הפתיחה">פתיחה</button></header>
+<header><div class="bsd">בס״ד</div><div class="brand"><span class="crest">♛</span> ממלכת ההמחשה <small style="font-size:11px;color:#c4a76c">V7</small></div><button class="btn quiet tiny" id="closeCurtain" aria-label="חזרה למסך הפתיחה">פתיחה</button></header>
 <main class="shell">
  <nav class="steps" aria-label="שלבי הסדנה">
   <button class="step active" data-step="0"><span class="num">1</span> חווים</button>
@@ -325,9 +337,9 @@ body{background:radial-gradient(ellipse at 50% 5%,#50402b 0%,#221b29 37%,#0d1121
       <h3 id="returnTitle">מהרעיון לתוצר</h3>
       <div class="creation-steps" aria-label="שלושה צעדים ליצירה והגשה">
        <div class="creation-step"><span class="creation-icon" aria-hidden="true">⧉</span><strong>הדביקו ושלחו</strong><small>את הבקשה בצ׳אט</small></div>
-       <span class="creation-arrow" aria-hidden="true">‹</span>
+       <span class="creation-arrow" aria-hidden="true"></span>
        <div class="creation-step"><span class="creation-icon" aria-hidden="true">↓</span><strong>הורידו את ההמחשה</strong><small>כקובץ HTML למחשב</small></div>
-       <span class="creation-arrow" aria-hidden="true">‹</span>
+       <span class="creation-arrow" aria-hidden="true"></span>
        <div class="creation-step"><span class="creation-icon" aria-hidden="true">✓</span><strong>הגישו את המטלה</strong><small>באתר הרשמי</small></div>
       </div>
       <a class="btn assignment-button" target="_blank" rel="noopener noreferrer" href="https://idanahvan-commits.github.io/math-workshop-2026/geometry-theorems-v3.html">מעבר להגשת המטלה ↗</a>
@@ -336,12 +348,20 @@ body{background:radial-gradient(ellipse at 50% 5%,#50402b 0%,#221b29 37%,#0d1121
     </div>
    </div>
    <div class="cinema-proscenium compare-screen" id="comparisonScreen" hidden>
-    <div class="comparison-heading"><div><h3>השוואת תוצרים</h3><p>בחרו כמה קובצי HTML שנוצרו מאותה בקשה. הקבצים נשארים במכשיר שלכם.</p></div><button class="btn quiet tiny" id="closeComparison">✕ חזרה</button></div>
-    <div class="choose-comparison"><label class="btn upload-product" for="fileInput">בחירת קובצי HTML</label><input type="file" id="fileInput" multiple accept=".html,.htm,text/html" hidden></div>
+    <div class="comparison-heading"><div><h3>השוואת תוצרים</h3><p>הוסיפו קובצי HTML בזה אחר זה או יחד. הקבצים נשארים במכשיר שלכם.</p></div><button class="btn quiet tiny" id="closeComparison">✕ חזרה</button></div>
+    <div class="choose-comparison">
+     <button type="button" class="btn upload-product" id="addFiles">＋ הוספת קובצי HTML</button><input type="file" id="fileInput" multiple accept=".html,.htm,text/html" hidden>
+     <span class="comparison-count" id="comparisonCount" aria-live="polite" hidden></span>
+     <div id="comparisonView" class="comparison-view" aria-label="אופן תצוגת התוצרים" hidden><button id="viewDual" type="button" aria-pressed="false">השוואה בו־זמנית</button><button id="viewSingle" type="button" aria-pressed="true">תוצר אחד</button></div>
+     <button id="clearComparison" class="btn quiet tiny" type="button" hidden>ניקוי</button>
+    </div>
     <div class="status stage-status" id="importStatus" role="status"></div>
     <div id="comparisonTabs" class="comparison-tabs" aria-label="בחירת המחשה להשוואה" hidden></div>
-    <iframe id="frame0" title="תצוגת ההמחשה להשוואה" sandbox="allow-scripts" referrerpolicy="no-referrer" hidden></iframe>
-    <p id="comparisonHint" class="comparison-hint" hidden>לחצו על קובץ אחר כדי לראות את ההבדלים על אותו מסך.</p>
+    <div id="comparisonFrames" class="comparison-frames" hidden>
+     <div id="comparisonPanel0" class="comparison-panel" hidden><div class="comparison-panel-head" id="comparisonHead0" hidden><select id="compareSelect0" aria-label="תוצר ראשון"></select></div><iframe id="frame0" title="תצוגת תוצר ראשון" sandbox="allow-scripts" referrerpolicy="no-referrer"></iframe></div>
+     <div id="comparisonPanel1" class="comparison-panel" hidden><div class="comparison-panel-head"><select id="compareSelect1" aria-label="תוצר שני"></select></div><iframe id="frame1" title="תצוגת תוצר שני" sandbox="allow-scripts" referrerpolicy="no-referrer"></iframe></div>
+    </div>
+    <p id="comparisonHint" class="comparison-hint" hidden></p>
    </div>
    <div class="theater-footer"><button class="btn quiet tiny" data-next="2">→ חזרה לתכנון</button><button class="btn quiet tiny optional-compare" id="toggleComparison">השוואת תוצרים</button></div>
   </section>
@@ -549,7 +569,7 @@ function fallbackCopy(txt){const old=document.activeElement,t=document.createEle
 $('copyPrompt').onclick=()=>copy($('prompt').value);$('copyPrompt2').onclick=()=>{if($('prompt').value.trim())copy($('prompt').value);else toast('בנו הוראה תחילה.')};
 const names=Object.fromEntries(providers.map(p=>[p.id,p.name]));
 const podiums=new Map();
-let comparisonMode=false,comparisonFiles=[],comparisonIndex=0,shownArtifact=null,comparisonReadGeneration=0;
+let comparisonMode=false,comparisonFiles=[],comparisonIndex=0,comparisonSecond=1,comparisonDual=false,shownArtifacts=[null,null],comparisonReadGeneration=0;
 function setStatus(s,err=false){$('importStatus').textContent=s;$('importStatus').classList.toggle('error',err)}
 function syncStage(){$('returnTitle').textContent=importId?'יצירה עם '+names[importId]:'מהרעיון לתוצר';$('launchSelected').hidden=!importId}
 function renderPodiums(){for(const [id,stage] of podiums){stage.classList.toggle('active',id===importId);stage.setAttribute('aria-pressed',String(id===importId))}}
@@ -568,37 +588,63 @@ for(const p of providers){
 }
 $('launchSelected').onclick=()=>{const p=providers.find(p=>p.id===importId);if(p)openProvider(p)};
 function toggleComparison(value){
- comparisonMode=value;setStatus('');renderComparison();
+ comparisonMode=value;renderComparison();
 }
 $('toggleComparison').onclick=()=>toggleComparison(!comparisonMode);
 $('closeComparison').onclick=()=>toggleComparison(false);
+$('addFiles').onclick=()=>$('fileInput').click();
+$('clearComparison').onclick=()=>{comparisonReadGeneration++;$('addFiles').disabled=false;comparisonFiles=[];comparisonIndex=0;comparisonSecond=1;comparisonDual=false;setStatus('');renderComparison()};
+$('viewDual').onclick=()=>{if(comparisonFiles.length<2)return;comparisonDual=true;if(comparisonSecond===comparisonIndex||comparisonSecond>=comparisonFiles.length)comparisonSecond=comparisonIndex===0?1:0;renderComparison()};
+$('viewSingle').onclick=()=>{comparisonDual=false;renderComparison()};
 $('fileInput').onchange=async e=>{
  const chosen=[...e.target.files];if(!chosen.length)return;e.target.value='';
- const generation=++comparisonReadGeneration;setStatus('קורא את הקבצים…');const out=[],errors=[];
- for(const f of chosen.slice(0,12)){
+ const generation=++comparisonReadGeneration;setStatus('קורא את הקבצים…');$('addFiles').disabled=true;const out=[],errors=[];let duplicates=0;
+ for(const f of chosen){
+  if(comparisonFiles.length+out.length>=12){errors.push('ניתן להוסיף עד 12 קבצים להשוואה.');break}
   if(f.size>5_000_000){errors.push(f.name+': גדול מ־5MB');continue}
-  try{const code=(await f.text()).trim();if(!/<(?:!doctype\s+html|html|body|head|main|div|canvas|section)[\s>]/i.test(code))throw Error('לא קובץ HTML');out.push({name:f.name,code})}
+  try{const code=(await f.text()).trim();if(!/<(?:!doctype\s+html|html|body|head|main|div|canvas|section)[\s>]/i.test(code))throw Error('לא קובץ HTML');if([...comparisonFiles,...out].some(item=>item.name===f.name&&item.code===code)){duplicates++;continue}out.push({name:f.name,code})}
   catch(err){errors.push(f.name+': '+err.message)}
  }
- if(generation!==comparisonReadGeneration)return;
- if(chosen.length>12)errors.push('ניתן להציג עד 12 קבצים בכל פעם.');
- if(out.length){comparisonFiles=out;comparisonIndex=0;renderComparison();setStatus(errors.length?out.length+' קבצים נקראו. '+errors.join(' · '):'')}
- else setStatus(errors.join(' · ')||'לא נמצאו קובצי HTML תקינים.',true);
+ if(generation!==comparisonReadGeneration)return
+ $('addFiles').disabled=false;
+ if(out.length){
+  const before=comparisonFiles.length,previous=comparisonIndex;comparisonFiles.push(...out);
+  if(before===0){comparisonIndex=0;comparisonSecond=1}
+  if(before<2&&comparisonFiles.length>=2){comparisonDual=window.matchMedia('(min-width:701px)').matches}
+  if(before>0){if(comparisonDual){comparisonIndex=previous;comparisonSecond=before}else{comparisonIndex=before;comparisonSecond=previous}}
+  renderComparison()
+ }
+ const notes=[...errors];if(duplicates)notes.push('קבצים שכבר נוספו לא הוכפלו.');
+ setStatus(notes.join(' · '),errors.length>0&&!out.length)
 };
 function restrict(code){const meta='<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; script-src \'unsafe-inline\' \'unsafe-eval\' blob:; style-src \'unsafe-inline\'; img-src data: blob:; font-src data:; media-src data: blob:; connect-src \'none\'; form-action \'none\'; base-uri \'none\'">';if(/<head[^>]*>/i.test(code))return code.replace(/<head[^>]*>/i,m=>m+meta);if(/<html[^>]*>/i.test(code))return code.replace(/<html[^>]*>/i,m=>m+'<head>'+meta+'</head>');return meta+code}
+function comparisonName(item,i){return comparisonFiles.filter(f=>f.name===item.name).length>1?(i+1)+'. '+item.name:item.name}
 function renderComparison(){
  $('mainScreen').hidden=comparisonMode;$('comparisonScreen').hidden=!comparisonMode;
  $('toggleComparison').textContent=comparisonMode?'חזרה ליצירה':'השוואת תוצרים';
- const items=$('comparisonTabs'),f=$('frame0');
- const a=step===4&&comparisonMode?comparisonFiles[comparisonIndex]:null;
- items.hidden=!comparisonMode||!comparisonFiles.length;
- items.replaceChildren();
- if(comparisonMode){const counts=new Map();for(const item of comparisonFiles)counts.set(item.name,(counts.get(item.name)||0)+1);
- for(let i=0;i<comparisonFiles.length;i++){
-  const item=comparisonFiles[i],b=document.createElement('button');b.type='button';b.textContent=counts.get(item.name)>1?(i+1)+'. '+item.name:item.name;b.title=item.name;b.className=i===comparisonIndex?'active':'';b.setAttribute('aria-pressed',String(i===comparisonIndex));b.onclick=()=>{comparisonIndex=i;renderComparison()};items.append(b)
- }}
- f.hidden=!a;$('comparisonHint').hidden=!a;
- if(shownArtifact!==a){shownArtifact=a;f.removeAttribute('srcdoc');if(a){f.setAttribute('sandbox','allow-scripts');f.srcdoc=restrict(a.code)}}
+ const count=comparisonFiles.length,dual=comparisonDual&&count>1;
+ $('comparisonCount').hidden=!count;$('comparisonCount').textContent=count===1?'תוצר אחד':count+' תוצרים';
+ $('comparisonView').hidden=count<2;$('clearComparison').hidden=!count;
+ $('viewDual').setAttribute('aria-pressed',String(dual));$('viewSingle').setAttribute('aria-pressed',String(!dual));
+ const items=$('comparisonTabs');items.hidden=!comparisonMode||!count||dual;items.replaceChildren();
+ if(comparisonMode&&!dual)comparisonFiles.forEach((item,i)=>{
+  const b=document.createElement('button');b.type='button';b.textContent=comparisonName(item,i);b.title=item.name;b.className=i===comparisonIndex?'active':'';b.setAttribute('aria-pressed',String(i===comparisonIndex));b.onclick=()=>{comparisonIndex=i;renderComparison()};items.append(b)
+ });
+ const visible=step===4&&comparisonMode&&count>0;
+ $('comparisonFrames').hidden=!visible;$('comparisonFrames').classList.toggle('dual',dual);
+ $('comparisonHead0').hidden=!dual;
+ if(dual&&comparisonSecond===comparisonIndex)comparisonSecond=comparisonIndex===0?1:0;
+ const indexes=[comparisonIndex,comparisonSecond];
+ for(let slot=0;slot<2;slot++){
+  const show=visible&&(slot===0||dual),index=indexes[slot],a=show?comparisonFiles[index]:null;
+  $('comparisonPanel'+slot).hidden=!show;
+  const f=$('frame'+slot),sel=$('compareSelect'+slot);
+  if(dual&&show){sel.replaceChildren();comparisonFiles.forEach((item,i)=>{const opt=document.createElement('option');opt.value=String(i);opt.textContent=comparisonName(item,i);opt.disabled=i===indexes[1-slot];sel.append(opt)});sel.value=String(index);sel.onchange=()=>{if(slot===0)comparisonIndex=Number(sel.value);else comparisonSecond=Number(sel.value);renderComparison()}}
+  if(a&&shownArtifacts[slot]!==a){shownArtifacts[slot]=a;f.srcdoc=restrict(a.code)}
+  if(!count&&shownArtifacts[slot]){shownArtifacts[slot]=null;f.removeAttribute('srcdoc');f.src='about:blank'}
+ }
+ $('comparisonHint').hidden=!visible||count>1;
+ $('comparisonHint').textContent='הוסיפו תוצר נוסף כדי להשוות ביניהם.';
 }
 function saveProgress(){try{localStorage.setItem('hamchasha-workshop-v1',JSON.stringify({selected:selected?.id||null,fields:Object.fromEntries(fieldIds.map(k=>[k,$(k).value])),prompt:$('prompt').value,manualPrompt}))}catch{}}
 function loadProgress(){try{const st=JSON.parse(localStorage.getItem('hamchasha-workshop-v1')||'null');if(!st?.selected||!bank.some(t=>t.id===st.selected))return;choose(st.selected);for(const k of fieldIds)$(k).value=st.fields?.[k]||'';manualPrompt=!!st.manualPrompt;$('prompt').value=st.prompt||buildPrompt();saveProgress()}catch{}}
